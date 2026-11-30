@@ -1,5 +1,7 @@
 # Book Report
 
+*The unessay ([Public Communication](04-public-communication.md)) is the default for this part of the assignment. This book report is an option only if you email the instructor (`jxb@uic.edu`).*
+
 You selected a book, you read the book, and you will soon present to the class about the book (if you have not already)!
 
 This exercise is a two-page book report (12pt font, double-spaced) intended to help you digest what you have been reading and **form your own thoughts** about the material.

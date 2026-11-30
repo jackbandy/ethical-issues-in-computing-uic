@@ -1,7 +1,7 @@
 ---
 layout: read-a-book
 title: 'Book Presentation'
-part_number: 3
+part_number: 2
 description: "Guidelines, FAQ, and rubric for the ~10-minute in-class presentation about your book."
 source: read-a-book/03-book-presentation.md
 ---

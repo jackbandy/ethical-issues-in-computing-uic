@@ -193,7 +193,7 @@ Still, in order to provide a final letter grade at the end of the class, I will 
 | &nbsp;&nbsp;&nbsp;*Personal ethical commitment* | |
 | **"Read a Book" project** | **20%** |
 | &nbsp;&nbsp;&nbsp;*Book selection and justification* | |
-| &nbsp;&nbsp;&nbsp;*2-page book report or un-essay* | |
+| &nbsp;&nbsp;&nbsp;*Un-essay (2-page book report only by emailing the instructor)* | |
 | &nbsp;&nbsp;&nbsp;*Peer instruction / book presentation* | |
 | &nbsp;&nbsp;&nbsp;*Actually reading the book* | |
 | **Pre-class reflections** | **20%** |

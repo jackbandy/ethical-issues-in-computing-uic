@@ -1,7 +1,7 @@
 ---
 layout: read-a-book
 title: 'Read the Book'
-part_number: 5
+part_number: 4
 description: "Self-report how much of your book you read, and whether you would recommend it."
 source: read-a-book/05-read-the-book.md
 ---

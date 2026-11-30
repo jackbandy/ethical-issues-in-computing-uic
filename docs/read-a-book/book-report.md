@@ -1,10 +1,11 @@
 ---
 layout: read-a-book
 title: 'Book Report'
-part_number: 2
 description: "A two-page report on the book you read, with the rubric used to grade it."
 source: read-a-book/02-book-report.md
 ---
+
+*The unessay ([Public Communication](public-communication.html)) is the default for this part of the assignment. This book report is an option only if you email the instructor (`jxb@uic.edu`).*
 
 You selected a book, you read the book, and you will soon present to the class about the book (if you have not already)!
 
