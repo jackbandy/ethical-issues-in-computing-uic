@@ -7,7 +7,7 @@
       date: "January 2026",
       sender: "Product Strategy",
       bodies: [
-        "Our first model is ready for commercial development. Investors want a clear strategy before we launch. Which market should we target first?"
+        "Our first model is ready. An investor circled “everyone” on our target market slide and wrote “Who pays?” Who should we build for first?"
       ],
       options: [
         { id: 1, text: "Build a general-purpose assistant that can deliver complete work for businesses.", delta: [22, 19, -2, 8, 3, -2] },
@@ -43,7 +43,7 @@
       date: "June 2028",
       sender: "Business Operations",
       bodies: [
-        "Adoption is growing, but every request costs us money. Gooble has bundled Jiminy into several of its services. We need a pricing plan that can compete without draining our reserves."
+        "Usage is growing, and every request costs us money (including the ones that just say “thanks”). Gooble has bundled Jiminy into several of its services. How should we price ours?"
       ],
       options: [
         { id: 1, text: "Focus on premium business subscriptions with predictable usage and high margins.", delta: [20, 1, 1, 3, 0, 0] },
@@ -104,7 +104,7 @@
       date: "March 2033",
       sender: "Enterprise Infrastructure",
       bodies: [
-        "Customers are asking for a way to coordinate multiple AI agents. Today, their separate systems sometimes duplicate work or disagree on priorities. Which architecture should we offer?"
+        "Customers need a way to coordinate their AI agents. At one firm, two scheduling agents spent all morning politely declining each other’s invitations. How should our system handle conflicts like that?"
       ],
       options: [
         { id: 1, text: "Use a central intelligence layer to assign tasks and resolve conflicts across the organization.", delta: [42, 30, -2, 7, 18, -12] },
@@ -161,7 +161,7 @@
       { category: "Industry", headline: "OnepAI announces revolutionary model, promises this one is actually revolutionary", body: "Analysts describe the release as unprecedented for the fourth time this year." }
     ],
     [
-      { category: "Work", headline: "Companies report record productivity following AI adoption", body: "Early customers say entire routine workflows now take minutes instead of hours." },
+      { category: "Work", headline: "Companies report record productivity following AI adoption", body: "One customer says its weekly report now takes six minutes to write. The meeting to read it aloud still takes an hour." },
       { category: "Work", headline: "AI-assisted workspaces attract independent professionals", body: "Customers report spending less time on routine tasks and more time refining their projects." },
       { category: "Work", headline: "Personalized AI tools report rising customer engagement", body: "Users increasingly choose the amount of assistance that suits their everyday work." }
     ],
@@ -169,7 +169,7 @@
       { category: "Hype cycle", headline: "Gooble integrates AI into its calculator", body: "Users can now ask why two plus two equals four for just $19.99 per month." }
     ],
     [
-      { category: "Infrastructure", headline: "The data center construction boom is just getting started", body: "Regional utilities brace for increased demand as investors race to secure computing capacity." },
+      { category: "Infrastructure", headline: "The data center construction boom is just getting started", body: "A developer told the local utility its new facility would use roughly as much power as a small town. The utility asked which town." },
       { category: "Infrastructure", headline: "Specialized AI models find a growing market", body: "Firms are increasingly looking for tools tuned to the work they actually do." },
       { category: "Infrastructure", headline: "Efficiency becomes the new buzzword", body: "Analysts discover that saving money is sometimes more sustainable than raising it." }
     ],
@@ -193,7 +193,7 @@
     [
       { category: "Technology", headline: "AI investors begin asking what “profit eventually” actually means", body: "Funding is tightening as infrastructure costs rise and companies face pressure to show sustainable returns." },
       { category: "Technology", headline: "Automated updates now standard across several industries", body: "Operators say continuous service has improved, though some systems are increasingly difficult to inspect independently." },
-      { category: "Technology", headline: "AI maintenance becomes a profession of its own", body: "Organizations are recruiting people to verify updates, tune specialized tools and monitor complex systems." }
+      { category: "Technology", headline: "AI maintenance becomes a profession of its own", body: "Firms are hiring people to test updates and keep their systems running. One job listing asks for five years of experience with a tool released last April." }
     ],
     [
       { category: "Public services", headline: "Officials streamline approvals for national infrastructure", body: "Several agencies are adopting a shared operating protocol to reduce manual delays. Independent reviews of system dependencies are underway." },
