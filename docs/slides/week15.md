@@ -73,7 +73,7 @@ CS 377, Week 15, Day 2 🟦 O'Hare 🟦
 - How will you show up for your journey?
 - How will you treat fellow travelers?
 - What is your center?
-- Course evaluation survey ("Class Ranked")
+- Course evaluation ("Class Ranked")
 :::
 
 ::: {.column width="40%"}
@@ -159,8 +159,8 @@ Cover: Doubleday, 2026
 
 :::: {.strike-grid}
 ::: {.strike-left}
-- UIC United Faculty has been negotiating our next contract with administration
-- We have won some important and timely protections, and are still fighting for:
+- UIC United Faculty has been negotiating our next contract
+- We have worked with UIC administration to win some important and timely protections, and we are still fighting for:
 	- **Job security** protections to keep experienced professors at UIC
 	- **Limits to university AI**, for example, preventing AI use in evaluations or disciplinary decisions
 	- **Wages** that keep up with inflation
@@ -169,7 +169,7 @@ Cover: Doubleday, 2026
 ![](../assets/strike/uicuf-picket-line.jpg){.strike-photo alt="UIC faculty in blue knit hats picket with ON STRIKE signs outside a UIC building"}
 
 ::: {.caption}
-Adapted from a UIC United Faculty flyer. Photo and UICUF logo: [uicunitedfaculty.org](https://uicunitedfaculty.org/).
+Photo, info, and UICUF logo from [uicunitedfaculty.org](https://uicunitedfaculty.org/).
 :::
 :::
 
@@ -211,14 +211,33 @@ Visit [uicunitedfaculty.org/students](https://uicunitedfaculty.org/students) for
 </iframe>
 :::
 
+# What is your center? {.title-slide .section-header .photo-title .photo-question data-state="photo-title" background-image="../assets/blue-line-stops-better/stop33-ohare-moving-walkway.jpg" background-size="cover"}
+
+<!-- image source: N i c o l a, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chicago_International_Airport_-_IMG_1514.jpg -->
+
+---
+
+## See You... Some time?
+
+- Thanks for a fun semester!
+- I always appreciate suggestions / ideas for future classes
+  - Email, GitHub, and/or Course Evals
+- Be in touch if I can be of help (rec letters, crashouts, etc.)
+  - [jxb@uic.edu](mailto:jxb@uic.edu)
+  - CDRLC 3454 (third floor, lawn side)
+
+# Go make the world a (slightly) better place! [(After you finish the course evaluation)]{.title-note} {.title-slide .section-header .photo-title .photo-question .title-bottom data-state="photo-title" background-image="../assets/blue-line-stops-better/stop33-ohare-sunset-concourse-g.jpg" background-size="cover"}
+
+<!-- image source: MarcEGottlieb, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Airport_Sunset,_O%27Hare,_Chicago_(marcegottlieb_wikimedia).png -->
+
 # References & Credits {.sources}
 
 1. GitHub source: <https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/week15.md>.
 2. Rosemont cover photo: Nkon21, ["Rosemont Theatre 20230821"](https://commons.wikimedia.org/wiki/File:Rosemont_Theatre_20230821.jpg), CC BY-SA 4.0.
 3. O'Hare cover photo: Daniel Schwen, ["CTA blue line O'Hare"](https://commons.wikimedia.org/wiki/File:CTA_blue_line_O%27Hare.jpg), CC BY-SA 4.0.
 4. Video: CTA Connections, ["From the Archives: Rail Extension to O'Hare (May 1982)"](https://www.youtube.com/watch?v=YcnTKaVfCf4), YouTube.
-5. Question-slide photos, Wikimedia Commons: NASA, ["iss069e037725"](https://commons.wikimedia.org/wiki/File:Iss069e037725.jpg) (public domain); Carol M. Highsmith, ["O'Hare airport terminal"](https://commons.wikimedia.org/wiki/File:O%27Hare_airport_terminal,_Chicago,_Illinois_LCCN2011630452.tif) (public domain); DimiTalen, ["Underground pedestrian walkway"](https://commons.wikimedia.org/wiki/File:Underground_pedestrian_walkway,_O%27Hare_International_Airport,_Chicago,_2025.jpg) (CC0); N i c o l a, ["IMG 1514"](https://commons.wikimedia.org/wiki/File:Chicago_International_Airport_-_IMG_1514.jpg) (CC BY 2.0).
+5. Question-slide photos, Wikimedia Commons: NASA, ["iss069e037725"](https://commons.wikimedia.org/wiki/File:Iss069e037725.jpg) (public domain); Carol M. Highsmith, ["O'Hare airport terminal"](https://commons.wikimedia.org/wiki/File:O%27Hare_airport_terminal,_Chicago,_Illinois_LCCN2011630452.tif) (public domain); DimiTalen, ["Underground pedestrian walkway"](https://commons.wikimedia.org/wiki/File:Underground_pedestrian_walkway,_O%27Hare_International_Airport,_Chicago,_2025.jpg) (CC0); N i c o l a, ["IMG 1514"](https://commons.wikimedia.org/wiki/File:Chicago_International_Airport_-_IMG_1514.jpg) (CC BY 2.0); MarcEGottlieb, ["Airport Sunset, O'Hare, Chicago"](https://commons.wikimedia.org/wiki/File:Airport_Sunset,_O%27Hare,_Chicago_(marcegottlieb_wikimedia).png) (CC BY-SA 4.0).
 6. Carissa Véliz, [*Prophecy: Prediction, Power, and the Fight for the Future, from Ancient Oracles to AI*](https://www.penguinrandomhouse.com/books/759692/prophecy-by-carissa-veliz/) (Doubleday, 2026); quotes and cover from the publisher's page; author photo © Jorge Monedero, via [Swift Press](https://swiftpress.com/book-author/carissa-veliz/).
-7. Strike slide: adapted from UIC United Faculty's student strike flyer; logo, photo, and [student page](https://uicunitedfaculty.org/students) from uicunitedfaculty.org; "We ❤ UIC" redrawn from the flyer.
+7. Strike slide: adapted from UIC United Faculty's student strike flyer; logo, photo, and [student page](https://uicunitedfaculty.org/students) from uicunitedfaculty.org;
 8. Video: *Rise of the Guardians* (DreamWorks Animation, 2012), ["What is Your Center"](https://www.youtube.com/watch?v=kpsxccV14-U) clip, YouTube.
 9. Slide deck built with [Quarto](https://quarto.org/) and Reveal.js.

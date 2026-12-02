@@ -15,6 +15,7 @@ format:
       - includes/random-letter-after-body.html
       - includes/sources-fit-after-body.html
       - includes/autofit-after-body.html
+      - includes/video-stage-after-body.html
     width: 1280
     height: 720
     margin: 0

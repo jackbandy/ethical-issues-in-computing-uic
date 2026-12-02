@@ -216,6 +216,21 @@ $code-block-border-color: $border;
     padding-top: 56px;
   }
 
+  // Photo title with the open frame below the subject: the title sits at the bottom, clear of the footer band.
+  .slides .title-slide.photo-title.title-bottom {
+    box-sizing: border-box;
+    height: 100%;
+    justify-content: flex-end;
+    padding-bottom: 88px;
+  }
+
+  // A second, quieter line inside a title, e.g. a parenthetical aside under the main line.
+  .title-slide h1 .title-note {
+    display: block;
+    margin-top: 0.15em;
+    font-size: 0.6em;
+  }
+
   // Photo question: one question centered over the photo, set larger and heavier than a section header so it reads from the back of the room.
   .slides .title-slide.photo-title.photo-question h1 {
     max-width: 1040px;
@@ -700,6 +715,11 @@ $code-block-border-color: $border;
   .backgrounds .slide-background.photo-question.present::after {
     background: radial-gradient(ellipse 62% 30% at 50% 50%, rgba(35, 31, 32, 0.42) 0%, rgba(35, 31, 32, 0.22) 60%, rgba(35, 31, 32, 0) 100%);
   }
+
+  // Title at the bottom: the scrim darkens the lower band only, behind the text.
+  .backgrounds .slide-background.title-bottom.present::after {
+    background: linear-gradient(0deg, rgba(35, 31, 32, 0.5) 0%, rgba(35, 31, 32, 0.24) 40%, rgba(35, 31, 32, 0) 65%);
+  }
 }
 
 // On any photo slide (titled or picture-only) the footer goes semi-transparent
@@ -954,20 +974,23 @@ $photo-only-footer-opacity: 0.6;
     display: none;
   }
 
+  // --bleed-x/--bleed-y/--stage-bottom come from includes/video-stage-after-body.html: they stretch the stage past the 16:9 slide box into the letterbox Reveal leaves on a window of any other shape, and stop it at the viewport-pinned footer.
   .video-stage {
     position: absolute;
-    inset: 0 0 52px 0;
+    inset: calc(-1 * var(--bleed-y, 0px)) calc(-1 * var(--bleed-x, 0px)) var(--stage-bottom, 52px);
     display: flex;
+    align-items: center;
     justify-content: center;
+    container-type: size;
     background-color: $ink;
     background-position: center;
     background-size: cover;
   }
 
-  // 668px is the 720px slide less the footer; the width follows from 4:3. Reveal's 95% media cap and Quarto's iframe margin would both shrink it.
+  // The player is the largest box of the video's aspect ratio that fits the stage. Reveal's 95% media cap and Quarto's iframe margin would both shrink it.
   .video-stage iframe {
-    width: 891px;
-    height: 668px;
+    width: min(100cqw, 100cqh * 4 / 3);
+    height: min(100cqh, 100cqw * 3 / 4);
     max-width: none;
     max-height: none;
     margin: 0;
@@ -976,7 +999,8 @@ $photo-only-footer-opacity: 0.6;
   }
 
   .video-stage.wide iframe {
-    width: 1188px;
+    width: min(100cqw, 100cqh * 16 / 9);
+    height: min(100cqh, 100cqw * 9 / 16);
   }
 }
 
