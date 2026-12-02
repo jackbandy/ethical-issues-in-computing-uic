@@ -71,7 +71,7 @@ CS 377, Week 15, Day 2 🟦 O'Hare 🟦
 - Administrivia / any questions?
 - Where will you go from here?
 - How will you show up for your journey?
-- How will you treat fellow passengers?
+- How will you treat fellow travelers?
 - What is your center?
 - Course evaluation survey ("Class Ranked")
 :::
@@ -89,7 +89,7 @@ CS 377, Week 15, Day 2 🟦 O'Hare 🟦
 ::: {.embed-copy}
 - Where will you go from here?
 - How will you show up for your journey?
-- How will you treat fellow passengers?
+- How will you treat fellow travelers?
 - What is your center?
 :::
 
@@ -111,7 +111,7 @@ CS 377, Week 15, Day 2 🟦 O'Hare 🟦
 
 <!-- image source: Carol M. Highsmith, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:O%27Hare_airport_terminal,_Chicago,_Illinois_LCCN2011630452.tif -->
 
-# How will you treat fellow passengers? {.title-slide .section-header .photo-title .photo-question data-state="photo-title" background-image="../assets/blue-line-stops-better/stop33-ohare-tunnel-travelers.jpg" background-size="cover"}
+# How will you treat fellow travelers? {.title-slide .section-header .photo-title .photo-question data-state="photo-title" background-image="../assets/blue-line-stops-better/stop33-ohare-tunnel-travelers.jpg" background-size="cover"}
 
 <!-- image source: DimiTalen, CC0, https://commons.wikimedia.org/wiki/File:Underground_pedestrian_walkway,_O%27Hare_International_Airport,_Chicago,_2025.jpg -->
 
