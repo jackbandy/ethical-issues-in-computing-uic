@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-4de01c0f6eb19f27f8ee602f1fab97c1.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-49b9452e0bec0d239c3fbb1d8106df45.css">
   <link rel="stylesheet" href="theme/responsive-footer.css">
   <link rel="stylesheet" href="theme/radio-player.css">
   <link rel="stylesheet" href="theme/random-letter.css">
@@ -260,7 +260,7 @@
 <h1>References &amp; Credits</h1>
 <ol type="1">
 <li>GitHub source: <a href="https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/week12.md" class="uri">https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/week12.md</a>.</li>
-<li>Last modified and compiled December 2, 16:46h.</li>
+<li>Last modified and compiled December 2, 17:20h.</li>
 <li>Irving Park cover photo: Tripp from Chicago, <a href="https://commons.wikimedia.org/wiki/File:Blue_Line-Irving_Park.jpg">“Blue Line-Irving Park”</a>, CC BY 2.0.</li>
 <li>Montrose cover photo (Monty and Rose): based on Raed Mansour, <a href="https://commons.wikimedia.org/wiki/File:Piping_Plovers_at_Montrose_Beach_(50287453027).jpg">“Piping Plovers at Montrose Beach”</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; edges extended with sand from the photo’s own margins.</li>
 <li>Slide deck built with <a href="https://quarto.org/">Quarto</a> and Reveal.js.</li>
@@ -1170,6 +1170,38 @@
       } else {
         boot();
       }
+    })();
+    </script>
+    <script>
+    // Let a .video-stage fill the whole window above the footer. Reveal letterboxes the 1280x720 slide box on any window that is not 16:9, but the footer is pinned to the window, so the theme's fixed stage left empty bands. This measures the letterbox in slide pixels and hands it to the theme as CSS variables.
+    (() => {
+      function size() {
+        if (document.documentElement.classList.contains("reveal-print")) return;
+        const reveal = document.querySelector(".reveal");
+        const scale = Reveal.getScale();
+        if (!reveal || !scale) return;
+        const box = reveal.getBoundingClientRect();
+        const { width, height } = Reveal.getComputedSlideSize();
+        const bleedX = Math.max(0, (box.width / scale - width) / 2);
+        const bleedY = Math.max(0, (box.height / scale - height) / 2);
+        const footer = reveal.querySelector(".footer");
+        const footerH = footer ? footer.getBoundingClientRect().height / scale : 52;
+        document.querySelectorAll(".reveal .slides section.video-stage-slide").forEach((slide) => {
+          slide.style.setProperty("--bleed-x", bleedX + "px");
+          slide.style.setProperty("--bleed-y", bleedY + "px");
+          slide.style.setProperty("--stage-bottom", (footerH - bleedY) + "px");
+        });
+      }
+
+      function boot() {
+        if (!window.Reveal || !Reveal.isReady()) { window.setTimeout(boot, 50); return; }
+        size();
+        Reveal.on("resize", size);
+        Reveal.on("slidechanged", size);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">

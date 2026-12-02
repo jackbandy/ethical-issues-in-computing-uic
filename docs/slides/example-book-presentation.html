@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-158caea66f2e41c7018ddadf41c14417.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-67a712346740540a38f16d5c6c5f3b12.css">
   <link rel="stylesheet" href="theme/responsive-footer.css">
   <link rel="stylesheet" href="theme/radio-player.css">
   <link rel="stylesheet" href="theme/random-letter.css">
@@ -558,7 +558,7 @@ Presenter: Jack Bandy</p>
 <h1>References &amp; Credits</h1>
 <ol type="1">
 <li>GitHub source: <a href="https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/example-book-presentation.md" class="uri">https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/example-book-presentation.md</a>.</li>
-<li>Last modified and compiled December 2, 16:46h.</li>
+<li>Last modified and compiled December 2, 17:20h.</li>
 <li>Cory Doctorow, <a href="https://bookshop.org/p/books/enshittification-why-everything-suddenly-got-worse-and-what-to-do-about-it-cory-doctorow/d3f8483b158906ce?ean=9780374619329"><em>Enshittification: Why Everything Suddenly Got Worse and What to Do About It</em></a> (Farrar, Straus and Giroux), ISBN 9780374619329; cover art from the publisher.</li>
 <li>Doctorow in his office: <a href="https://commons.wikimedia.org/wiki/File:Cory_Doctorow_portrait_by_Jonathan_Worth_1.jpg">Jonathan Worth</a>, 2009, via Wikimedia Commons, CC BY 2.0 (cropped on the quote slide).</li>
 <li>Doctorow quote, “The investors told me I was lucky…”: Jordan Yerman, <a href="https://www.cloudfest.com/blog/interview-with-journalist-author-cory-doctorow">“Interview with Cory Doctorow – Journalist, Activist, and Author”</a>, CloudFest, March 13, 2025.</li>
@@ -1475,6 +1475,38 @@ Presenter: Jack Bandy</p>
       } else {
         boot();
       }
+    })();
+    </script>
+    <script>
+    // Let a .video-stage fill the whole window above the footer. Reveal letterboxes the 1280x720 slide box on any window that is not 16:9, but the footer is pinned to the window, so the theme's fixed stage left empty bands. This measures the letterbox in slide pixels and hands it to the theme as CSS variables.
+    (() => {
+      function size() {
+        if (document.documentElement.classList.contains("reveal-print")) return;
+        const reveal = document.querySelector(".reveal");
+        const scale = Reveal.getScale();
+        if (!reveal || !scale) return;
+        const box = reveal.getBoundingClientRect();
+        const { width, height } = Reveal.getComputedSlideSize();
+        const bleedX = Math.max(0, (box.width / scale - width) / 2);
+        const bleedY = Math.max(0, (box.height / scale - height) / 2);
+        const footer = reveal.querySelector(".footer");
+        const footerH = footer ? footer.getBoundingClientRect().height / scale : 52;
+        document.querySelectorAll(".reveal .slides section.video-stage-slide").forEach((slide) => {
+          slide.style.setProperty("--bleed-x", bleedX + "px");
+          slide.style.setProperty("--bleed-y", bleedY + "px");
+          slide.style.setProperty("--stage-bottom", (footerH - bleedY) + "px");
+        });
+      }
+
+      function boot() {
+        if (!window.Reveal || !Reveal.isReady()) { window.setTimeout(boot, 50); return; }
+        size();
+        Reveal.on("resize", size);
+        Reveal.on("slidechanged", size);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">

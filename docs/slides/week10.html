@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-4de01c0f6eb19f27f8ee602f1fab97c1.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-49b9452e0bec0d239c3fbb1d8106df45.css">
   <link rel="stylesheet" href="theme/responsive-footer.css">
   <link rel="stylesheet" href="theme/radio-player.css">
   <link rel="stylesheet" href="theme/random-letter.css">
@@ -1212,7 +1212,7 @@ By Aditya Mehta · October 27, 2026 · <a href="https://techcrunch.com/2026/10/2
 <h1>References &amp; Credits</h1>
 <ol type="1">
 <li>GitHub source: <a href="https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/week10.md" class="uri">https://github.com/jackbandy/ethical-issues-in-computing-uic/blob/main/docs/slides/week10.md</a>.</li>
-<li>Last modified and compiled December 2, 16:46h.</li>
+<li>Last modified and compiled December 2, 17:20h.</li>
 <li>BJ Fogg, <a href="https://dl.acm.org/doi/10.1145/274644.274677">“Persuasive Computers: Perspectives and Research Directions”</a>, <em>CHI 1998</em>.</li>
 <li>Thomas Mildner, <a href="https://thomasessmeyer.com/darkpatterns.html">“Cheat Sheet of Dark Design Patterns”</a>; <a href="https://darkpatterns.uxp2.com/">darkpatterns.uxp2.com</a>.</li>
 <li>ASCI Academy, <a href="https://www.consciouspatterns.in/ethical-gallery">Gallery of “Conscious” Design Patterns</a>.</li>
@@ -2133,6 +2133,38 @@ By Aditya Mehta · October 27, 2026 · <a href="https://techcrunch.com/2026/10/2
       } else {
         boot();
       }
+    })();
+    </script>
+    <script>
+    // Let a .video-stage fill the whole window above the footer. Reveal letterboxes the 1280x720 slide box on any window that is not 16:9, but the footer is pinned to the window, so the theme's fixed stage left empty bands. This measures the letterbox in slide pixels and hands it to the theme as CSS variables.
+    (() => {
+      function size() {
+        if (document.documentElement.classList.contains("reveal-print")) return;
+        const reveal = document.querySelector(".reveal");
+        const scale = Reveal.getScale();
+        if (!reveal || !scale) return;
+        const box = reveal.getBoundingClientRect();
+        const { width, height } = Reveal.getComputedSlideSize();
+        const bleedX = Math.max(0, (box.width / scale - width) / 2);
+        const bleedY = Math.max(0, (box.height / scale - height) / 2);
+        const footer = reveal.querySelector(".footer");
+        const footerH = footer ? footer.getBoundingClientRect().height / scale : 52;
+        document.querySelectorAll(".reveal .slides section.video-stage-slide").forEach((slide) => {
+          slide.style.setProperty("--bleed-x", bleedX + "px");
+          slide.style.setProperty("--bleed-y", bleedY + "px");
+          slide.style.setProperty("--stage-bottom", (footerH - bleedY) + "px");
+        });
+      }
+
+      function boot() {
+        if (!window.Reveal || !Reveal.isReady()) { window.setTimeout(boot, 50); return; }
+        size();
+        Reveal.on("resize", size);
+        Reveal.on("slidechanged", size);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
     })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
