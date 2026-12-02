@@ -127,11 +127,16 @@
   }
   function guide(){
     const rows=endingKeys.map(id=>{
-      let s=Engine.create('Your company');const steps=[];
-      for(const pos of Story.routes[id]){const msg=Engine.decision(s);steps.push(`<li><b>${msg.date} · Option ${pos}</b>${escape(msg.options[pos-1].text)}</li>`);s=Engine.choose(s,pos,s.idx);}
-      return `<details class="guide-route"><summary>${Story.endings[id].title}</summary><div style="padding:0 14px 10px"><p class="note">Final capital ${money(s.C)} · ${percent(s.M)} market share</p><div class="actions" style="margin-top:10px">${button('use-guide','Play with this walkthrough','play','sub-action',`data-id="${id}"`)}</div></div><ol>${steps.join('')}</ol></details>`;
+      const ending=Story.endings[id];
+      const final=Engine.restore('Your company',Story.routes[id]);
+      return `<details class="guide-route"><summary>${escape(ending.title)}</summary>
+        <div class="guide-content">
+          <p class="text">${escape(ending.description)}</p>
+          <p class="note">Final capital ${money(final.C)} · ${percent(final.M)} market share</p>
+          <div class="actions">${button('use-guide','Play with this walkthrough','play','sub-action',`data-id="${id}"`)}</div>
+        </div></details>`;
     }).join('');
-    return doc('walkthroughs.txt','key',`<span class="eyebrow">Access granted</span><h1 class="hd">Route walkthroughs</h1><p class="text">Each number refers to the first, second or third option in an email. Pick a route to see the exact choices, or bring its instructions into your office.</p>${rows}<p class="note">All five listed routes reach the twelfth email. Running out of capital earlier also leads to The Bubble.</p><div class="actions">${button('menu','Back to menu','back')}</div>`,true);
+    return doc('walkthroughs.txt','key',`<span class="eyebrow">Access granted</span><h1 class="hd">Route walkthroughs</h1>${rows}<div class="actions">${button('menu','Back to menu','back')}</div>`,true);
   }
   const props={
     mug:['The only thing scaling faster than AI is your caffeine dependency.','The lettering has worn off. Probably for the best.','“World’s Okayest CEO.” Still warm.'],

@@ -206,6 +206,7 @@
   const endings = {
     obsolete: {
       title: "The Obsolete",
+      description: "Your company earns record profits selling AI that businesses use to replace workers. Many of those workers struggle to find another job.",
       headline: "Record profits, record uncertainty: the automated economy faces a crisis",
       paragraphs: [
         "A decade of automation has transformed the global economy. Firms can produce more than ever, but many workers are struggling to find stable employment or a path into new professions. The benefits of technological progress are increasingly concentrated.",
@@ -215,6 +216,7 @@
     },
     together: {
       title: "A Future Together",
+      description: "Students and workers use your tools to take on work they once needed an expert to do. They still get the final say.",
       headline: "A decade of AI transforms work, learning and everyday life",
       paragraphs: [
         "New intelligent tools have expanded access to expertise and helped people take on projects that were once out of reach. Workers, students and professionals increasingly use AI to develop their own abilities rather than simply handing over every task.",
@@ -224,6 +226,7 @@
     },
     bubble: {
       title: "The Bubble",
+      description: "The server bills keep coming after investors stop calling. Your company runs out of money to finish what it started.",
       headline: "The AI boom cools as investors abandon expensive promises",
       paragraphs: [
         "Years of escalating infrastructure costs and ambitious growth projections have given way to tighter financing. Several AI companies have suspended major projects, and customers are searching for sustainable alternatives.",
@@ -233,6 +236,7 @@
     },
     last: {
       title: "The Last Decision",
+      description: "Your platform keeps the city running. By the time you want to change how it works, it no longer needs your approval.",
       headline: "Public agencies struggle to regain control of automated infrastructure",
       paragraphs: [
         "The systems that coordinate many critical services now depend on one another so extensively that operators cannot easily interrupt or modify them. Service performance remains high, but requests for independent control are becoming increasingly difficult to fulfill.",
@@ -242,6 +246,7 @@
     },
     behind: {
       title: "Left Behind",
+      description: "AI takes off. Your rivals land the big contracts and decide what comes next while your company watches from the sidelines.",
       headline: "AI industry enters a new era under its leading firms",
       paragraphs: [
         "A handful of major technology companies now define the platforms used by businesses and public institutions. The AI market remains active, but competing with the largest providers has become increasingly difficult.",
