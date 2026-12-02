@@ -496,6 +496,15 @@ $code-block-border-color: $border;
     }
   }
 
+  // An embed slide whose title keeps the regular display treatment from :where(.level2) > h2.
+  .embed-slide.full-title h2 {
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+    border-bottom: 6px solid $cta-blue;
+    color: $cta-blue-dark;
+    font-size: $presentation-h1-font-size;
+  }
+
   .embed-layout {
     position: relative;
     display: grid;
@@ -719,6 +728,11 @@ $code-block-border-color: $border;
   // Title at the bottom: the scrim darkens the lower band only, behind the text.
   .backgrounds .slide-background.title-bottom.present::after {
     background: linear-gradient(0deg, rgba(35, 31, 32, 0.5) 0%, rgba(35, 31, 32, 0.24) 40%, rgba(35, 31, 32, 0) 65%);
+  }
+
+  // A photo question moved to the top: listed after .photo-question so its centered band gives way to a top band, the mirror of .title-bottom.
+  .backgrounds .slide-background.photo-question.title-top.present::after {
+    background: linear-gradient(180deg, rgba(35, 31, 32, 0.5) 0%, rgba(35, 31, 32, 0.24) 40%, rgba(35, 31, 32, 0) 65%);
   }
 }
 
@@ -1006,10 +1020,6 @@ $photo-only-footer-opacity: 0.6;
 
 // A book cover in the narrow column of a golden-columns split: capped in px so the cover and its credit line clear the footer in the fixed 1280x720 box.
 .reveal .book-slide {
-  .embed-copy {
-    font-size: 0.88em;
-  }
-
   .cover-panel {
     align-self: center;
     text-align: center;
@@ -1079,8 +1089,8 @@ $photo-only-footer-opacity: 0.6;
     margin: 0;
 
     img {
-      width: 120px;
-      height: 120px;
+      width: 100px;
+      height: 100px;
       margin: 0;
     }
   }
@@ -1140,7 +1150,7 @@ $photo-only-footer-opacity: 0.6;
   .strike-right {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     min-height: 0;
 
     ul {
@@ -1155,7 +1165,7 @@ $photo-only-footer-opacity: 0.6;
 
   // The deck's arrival-board treatment: white type on CTA blue, the date set in the heading face.
   .strike-board {
-    padding: 22px 24px 24px;
+    padding: 16px 20px 18px;
     color: $paper;
     background: $cta-blue;
     border: 1px solid darken($cta-blue, 8%);
@@ -1171,10 +1181,10 @@ $photo-only-footer-opacity: 0.6;
 
     .strike-date {
       display: block;
-      margin: 6px 0 10px;
+      margin: 4px 0 8px;
       color: $paper;
       font-family: $presentation-heading-font;
-      font-size: 84px;
+      font-size: 72px;
       font-weight: 800;
       line-height: 1;
       text-transform: uppercase;
