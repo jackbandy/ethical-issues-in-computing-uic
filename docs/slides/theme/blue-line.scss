@@ -216,6 +216,16 @@ $code-block-border-color: $border;
     padding-top: 56px;
   }
 
+  // Photo question: one question centered over the photo, set larger and heavier than a section header so it reads from the back of the room.
+  .slides .title-slide.photo-title.photo-question h1 {
+    max-width: 1040px;
+    font-size: 5.6rem;
+    font-weight: 800;
+    line-height: 1.02;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 2px 18px rgba(0, 0, 0, 0.6);
+  }
+
   // Credit line for a photo slide's background, pinned to the bottom left above the footer.
   .photo-title .photo-credit {
     position: absolute;
@@ -685,6 +695,11 @@ $code-block-border-color: $border;
   .backgrounds .slide-background.title-top.present::after {
     background: linear-gradient(180deg, rgba(35, 31, 32, 0.34) 0%, rgba(35, 31, 32, 0.12) 38%, rgba(35, 31, 32, 0) 60%);
   }
+
+  // Photo question: a soft band behind the centered text only, so the photo keeps its brightness everywhere else; the text shadow does the rest of the work.
+  .backgrounds .slide-background.photo-question.present::after {
+    background: radial-gradient(ellipse 62% 30% at 50% 50%, rgba(35, 31, 32, 0.42) 0%, rgba(35, 31, 32, 0.22) 60%, rgba(35, 31, 32, 0) 100%);
+  }
 }
 
 // On any photo slide (titled or picture-only) the footer goes semi-transparent
@@ -926,6 +941,240 @@ $photo-only-footer-opacity: 0.6;
     color: $muted;
     font-size: 0.42em;
     line-height: 1.3;
+  }
+}
+
+// A video that fills everything above the footer band. The player keeps the video's own aspect ratio (4:3 by default, `.wide` for 16:9) so nothing is cropped, and a blurred still of the same video, set inline on .video-stage, fills the pillarbox.
+.reveal .slides section.video-stage-slide {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0;
+
+  h2 {
+    display: none;
+  }
+
+  .video-stage {
+    position: absolute;
+    inset: 0 0 52px 0;
+    display: flex;
+    justify-content: center;
+    background-color: $ink;
+    background-position: center;
+    background-size: cover;
+  }
+
+  // 668px is the 720px slide less the footer; the width follows from 4:3. Reveal's 95% media cap and Quarto's iframe margin would both shrink it.
+  .video-stage iframe {
+    width: 891px;
+    height: 668px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .video-stage.wide iframe {
+    width: 1188px;
+  }
+}
+
+// A book cover in the narrow column of a golden-columns split: capped in px so the cover and its credit line clear the footer in the fixed 1280x720 box.
+.reveal .book-slide {
+  .embed-copy {
+    font-size: 0.88em;
+  }
+
+  .cover-panel {
+    align-self: center;
+    text-align: center;
+
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 460px;
+      margin: 0 auto;
+      border: 1px solid $border;
+      box-shadow: 0 12px 30px rgba(35, 31, 32, 0.18);
+    }
+
+    .caption {
+      text-align: center;
+    }
+  }
+}
+
+// Two pictures side by side at one height (an author photo and their book), so neither reads as an inset of the other. 450px leaves room for the display title and the credit lines above the footer.
+.reveal .cover-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 56px;
+
+  .cover-item {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: 450px;
+    max-width: 100%;
+    max-height: 450px;
+    margin: 0 auto;
+    border: 1px solid $border;
+    box-shadow: 0 12px 30px rgba(35, 31, 32, 0.18);
+  }
+
+  .caption {
+    text-align: center;
+  }
+}
+
+// UIC United Faculty's student strike flyer rebuilt as a slide: the flyer's text, its logos as SVG, and a full-resolution photo from the union's site in place of the flyer's cutout. Sized in px because the section is a grid (so autofit skips it) and has to fit the fixed 1280x720 box as drawn.
+.reveal .slides section.strike-slide {
+  display: grid !important;
+  grid-template-rows: auto 1fr;
+  box-sizing: border-box;
+  height: 100%;
+
+  h2 {
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid $cta-blue;
+    font-size: 3.6rem;
+  }
+
+  .strike-logos p {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 0;
+
+    img {
+      width: 120px;
+      height: 120px;
+      margin: 0;
+    }
+  }
+
+  .strike-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 36px;
+    min-height: 0;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .strike-left {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    ul {
+      margin: 0 0 12px;
+      line-height: 1.35;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    // The rule above zeroes every list's left margin, so a nested list gets its indent back here.
+    ul ul {
+      margin: 4px 0 0 1.2em;
+    }
+
+    // A fixed height rather than a flex fill: print-pdf lays slides out at auto height, where a percentage height falls back to the photo's natural size and pushes it onto a second page. Cropped toward the picketers rather than the building above them.
+    p:has(> img.strike-photo) {
+      margin: 0;
+    }
+
+    img.strike-photo {
+      display: block;
+      width: 100%;
+      height: 235px;
+      max-height: none;
+      margin: 0;
+      object-fit: cover;
+      object-position: center 72%;
+    }
+
+    .caption {
+      margin-top: 4px;
+    }
+  }
+
+  .strike-right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+
+    ul {
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+
+  // The deck's arrival-board treatment: white type on CTA blue, the date set in the heading face.
+  .strike-board {
+    padding: 22px 24px 24px;
+    color: $paper;
+    background: $cta-blue;
+    border: 1px solid darken($cta-blue, 8%);
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .strike-date {
+      display: block;
+      margin: 6px 0 10px;
+      color: $paper;
+      font-family: $presentation-heading-font;
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+  }
+
+  .strike-note p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+
+    a {
+      font-weight: 700;
+    }
+  }
+
+  img.strike-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 0 4px 0 0;
+    vertical-align: -3px;
   }
 }
 
