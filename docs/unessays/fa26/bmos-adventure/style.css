@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #eee;
+  font-family: Anta;
+  font-size: 16px;
+}
+
+h1 { font-size: 72px; margin: 0 0 16px; }
+h2 { font-size: 40px; margin: 0 0 16px; }
+h3 { font-size: 21px; margin: 0 0 8px; }
+
+#again {
+  background-color: #5fae9d;
+}
+
+p {
+  max-width: 62ch;
+}
+
+button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: #eee;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .35;
+}
+
+.go {
+  background: #5fae9d;
+  border-color: #5fae9d;
+  color: #0c222f;
+}
+
+.good-button {
+  background: #00ff0011;
+  color: #00ff00;
+}
+
+.bad-button {
+  background: #ff000011;
+  color: #ff0000;
+}
+
+.auto-button {
+  background: #80808011;
+  color: #fff;
+}
+
+.highlight-insight {
+  color: orange;
+  font-weight: bold;
+}
+
+.highlight-danger {
+  color: red;
+  font-weight: bold;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 48px 5%;
+  animation: page-in .4s;
+}
+
+.page.leaving {
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.gap { margin-top: 20px; }
+.locked { display: none; }
+.muted { color: #a3a3a3; }
+.small { font-size: 14px; }
+.lede { font-size: 20px; }
+
+.hero {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero img {
+  max-height: 420px;
+  max-width: 40%;
+}
+
+.panel, .fruit, .basket, .tally div {
+  background: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.play {
+  display: grid;
+  grid-template-columns: 600px 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  gap: 12px;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.msg {
+  min-height: 1.6em;
+  font-weight: 700;
+}
+
+.fruit {
+  border-width: 2px;
+  padding: 5px;
+  /* padding: 8px 12px; */
+  transition: .2s;
+}
+
+.fruit.pick {
+  outline: 2px solid #00ff00;
+}
+
+.fruit.bad.pick {
+  outline: 2px solid #ff0000;
+}
+
+.pic {
+  text-align: center;
+}
+
+.pic img {
+  height: 40px;
+}
+
+.nm {
+  font-weight: 600;
+}
+
+.tags {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+
+.tag {
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+  align-items: center;
+  color: #a3a3a3;
+}
+
+ .tag-old i, .tag i {
+  height: 6px;
+  /* border-radius: 10px; */
+  border-radius: 4px;
+  background: #2a2a2a;
+}
+
+.tag b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #aaa;
+}
+
+.big, .tally b, .steps li::before {
+  display: block;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.weeks {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.wk {
+  display: grid;
+  grid-template-columns: 5em 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #1a1a1a;
+  border-radius: 18px;
+  padding: 12px 16px;
+  animation: pop .35s;
+}
+
+.wk b {
+  display: block;
+  font-size: 22px;
+}
+
+.wk span {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+.basket {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 8px;
+  min-height: 90px;
+}
+
+.basket img {
+  width: 100%;
+  animation: pop .35s;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  background: #1a1a1a;
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+
+.steps li::before {
+  content: counter(list-item);
+  color: #f4b400;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.two h3 { color: #f4b400; }
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { transform: translateY(8px); opacity: 0; }
+}
+
+#dead .wrap {
+  text-align: center;
+}
+
+.dead-title {
+  font-size: 120px;
+}
+
+.dead-image {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  margin: 0 auto 32px;
+}
