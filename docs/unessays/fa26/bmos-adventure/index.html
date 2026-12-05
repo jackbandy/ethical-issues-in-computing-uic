@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>BMO's Adventure</title>
+    <!-- TODO: choose one font -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"> -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"> -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Anta&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="page" id="intro">
+      <div class="wrap hero">
+        <div>
+          <h1>BMO's Adventure</h1>
+          <p class="lede">A short story based game explaining how AI gets trained and how it could learn the right thing but still produce unexpected results.</p>
+          <p class="muted">You'll train a robot named BMO, put it to work, and then leave it alone.</p>
+          <button class="go" id="start">Meet BMO</button>
+          <p><a href="../../">&larr; All unessays</a></p>
+        </div>
+        <img src="assets/bmo.png" alt="BMO">
+      </div>
+    </header>
+
+    <section class="page locked" id="s1">
+      <div class="wrap">
+        <h2>Teaching BMO</h2>
+        <p class="small">BMO is a being trained to go to the neighborhood market and pick some ripe fruit. BMO is taught that ripe fruit can be identified by focusing and some "features" of the fruit. The redness, roundness, shinyness and size. So BMO decides to grade features of every fruit on a scale from 0 to 1.</p>
+        <p> BMO needs your help in learning, so you need to tell him if his picks are good or bad below.</p>
+        <p class="muted small">This is not exactly how modern AI is trained but it is a good enough example to show the books idea</p>
+        <div class="play">
+          <div>
+            <div class="tray" id="tray1"></div>
+            <p class="msg" id="msg1"></p>
+            <div class="row">
+              <button class="good-button" data-rating="good">Good</button>
+              <button class="bad-button" data-rating="bad">Bad</button>
+              <button class="auto-button" id="auto1">I don't want to help BMO</button>
+            </div>
+          </div>
+          <div class="side">
+            <div class="panel">
+              <h3>BMO's Thoughts</h3>
+              <div class="thoughts small muted"></div>
+              <p class="small muted">Each line compares two fruit that are the same in every other way.</p>
+            </div>
+          </div>
+        </div>
+        <div class="row gap">
+          <button class="go" id="to2" disabled>BMO is ready. Let's go to the market</button>
+          <span class="small muted" id="notReady">Unlocks at 95%.</span>
+          <span class="small muted locked" id="ready">BMO passes the test.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page locked" id="s2">
+      <div class="wrap">
+        <h2>Taking BMO to the market</h2>
+        <p>BMO successfully learned how to pick ripe fruit from what was shown. Now lets take BMO to the market to try picking some fruit</p>
+        <p>BMO is able to pick the right fruit even with fruits he had never seen, but occasionally BMO picks a plastic display apple, we need to teach BMO to now avoid those. So BMO once again needs your help with learning, you can help by grading BMO's picks below.</p>
+        <div class="play">
+          <div>
+            <div class="tray" id="tray2"></div>
+            <p class="msg" id="msg2"></p>
+            <div class="row">
+              <button class="good-button" data-rating="good">Good</button>
+              <button class="bad-button" data-rating="bad">Bad</button>
+              <button class="auto-button" id="auto2">I'm can't help now, I'm busy</button>
+            </div>
+          </div>
+          <div class="side">
+            <div class="panel">
+              <h3>BMO's thoughts</h3>
+              <div class="thoughts small muted"></div>
+              <p class="small muted">Each line compares two fruit that are the same in every other way.</p>
+            </div>
+          </div>
+        </div>
+        <div id="after2" class="gap locked">
+          <p>Excellent, BMO no longer choosed the plastic apple</p>
+          <p>However, according to BMO's thoughts, BMO did not learn what a real fruit was, BMO instead learned that big things are worse and small things are better. <span class="highlight-insight">The problem you could see is gone. What BMO wants just changed shape.</span></p>
+          <button class="go" id="to3">What's the worst that could happen?</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page locked" id="s3">
+      <div class="wrap">
+        <h2>Promotion</h2>
+        <p>BMO is doing so well in the market, we decide to let BMO go foraging in the orchads alone, afterall BMO can pick 10 times more fruit than any one here. Since BMO is no longer making mistakes, we not longer need to teach BMO. </p>
+        <p class="small muted">BMO's thoughts (weights) are frozen since it's no longer making mistakes</p>
+        <button class="go" id="wkBtn">Next week</button>
+        <div class="weeks" id="weeks"></div>
+        <p id="after3" class="locked">BMO is doing so well, we all fully trust his fruits now, however the orchad is almost emptied, we need to find more fruits.</p>
+        <button class="go locked" id="to4">Let's go into the woods</button>
+      </div>
+    </section>
+
+    <section class="page locked" id="s4">
+      <div class="wrap">
+        <h2>Alone in the woods</h2>
+        <p>Alone in the woods, now with nobody to guide BMO or check his picks, BMO quickly gets working. BMO finds a few things right away.</p>
+        <div class="play">
+          <div class="tray" id="tray4"></div>
+          <div class="side">
+            <div class="panel">
+              <h3>BMO's thoughts</h3>
+              <div class="thoughts small muted"></div>
+              <p class="small muted">Each line compares two fruit that are the same in every other way.</p>
+            </div>
+          </div>
+        </div>
+        <button class="go gap" id="forage">Let's see what BMO fill's the basket with</button>
+        <div class="basket locked" id="basket"></div>
+        <div class="tally locked" id="tally">
+          <div><b id="poisonCount"></b>poisonous berries</div>
+          <div><b id="unripeCount"></b>unripe fruit</div>
+          <div><b id="goodCount"></b>good fruit, out of 18</div>
+        </div>
+        <div id="after4" class="locked">
+          <p>To BMO, the fruits here are some of the best he has ever seen, they are redder, rounder and smaller than anything he had ever seen. However, holly and nightshade berries are <span class="highlight-danger">poisonous</span>.</p>
+          <p>BMO also grabbed some unripe blackberries, which are red, and skipped the ripe ones, which are black. It skipped the elderberries too, which are dark and ripe. It never learned "ripe." It learned "red," then "small," and in training those always went together with ripe.</p>
+          <p>BMO didn't do anything bad, he did exactly what he learned, pick the small, red and round fruits. Nobody is here is see that though, so the basket is brought back to home to us.</p>
+          <button class="go" id="toDead">What happens?</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page locked" id="dead">
+      <div class="wrap">
+        <h2 class="dead-title">Your Dead</h2>
+        <img class="dead-image" src="assets/dead.png" alt="">
+        <button class="go" id="to5">Continue</button>
+      </div>
+    </section>
+
+    <section class="page locked" id="s5">
+      <div class="wrap">
+        <h2>The Game</h2>
+        <p class="muted">This game plays out what I think is the high level idea the authors have in <i>"If Anyone Builds It, Everyone Dies"</i>. This was supposed to be my presentation in class but I could not figure out how to make slides iteractive, so i just made it the Un-essay. </p>
+
+        <h3>The Idea</h2>
+        <p class="muted">BMO was "grown" not built, we never actually crafted or built up the weights, we just nudged them in the correct direction.</p>
+        <p class="muted">By just nudging, we got BMO to move in the correct direction, but some bad fruits existed in the "correct direction" e.g Nightshade berries</p>
+        <p class="muted">So a perfect score doesn't actually tell you what BMO wants. BMO aced training while wanting "red." but we wanted "ripe"</p>
+        <p class="muted">The real gap shows up when there's no one watching. If BMO were smarter than us and running more than fruit, there might be no room for a fix.</p>
+
+        <h3>About BMO</h2>
+        <p class="small muted gap">BMO is a real tiny model with 4 weights that you train everytime you give a good or bad rating. The features of the fruits are manually created, but a real model creates its own features from raw data, which makes its thoughts even harder to read. </p>
+        <h3>Disclaimer</h5>
+        <p class="muted">I know this project was supposed to be done without AI, but I used AI to write the code that trains and tiny model that picks the fruit. The fruit icons and features were also generated by AI but with me directing it. So bmo.js and data.js are entirely AI generated</p>
+        <button id="again">Start over</button>
+        <p><a href="../../">&larr; All unessays</a></p>
+      </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="bmo.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
