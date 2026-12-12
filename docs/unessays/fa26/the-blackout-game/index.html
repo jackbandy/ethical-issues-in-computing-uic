@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Keep these three tags. They match the rest of doethics.fun: ask search engines and AI
+       crawlers to stay out, and block anything loaded from another website. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'">
+
+<title>The Blackout Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="wrap"><a class="back" href="../../">&larr; All unessays</a></div>
+<div class="wrap">
+<h1>The <span class="red">Blackout</span> Game</h1>
+<p>You run the information ministry of a country called Veldara. Thousands of people are gathering in the capital's main square. You have seven days to get the crowd down to 20 or below.</p>
+<p>Pick one tactic each day. Most of them are real tactics from <i>Twitter and Tear Gas</i> by Zeynep Tufekci, and each result shows where it comes from. You are playing the censor so you can recognize the playbook.</p>
+</div>
+</header>
+
+<main>
+<section id="hud-sec">
+<div class="wrap hud" role="group" aria-label="Status">
+<div class="day"><small>Day</small><span id="day">1 / 7</span></div>
+<div class="m" id="mC"><div class="lab"><span>Crowd</span><b id="vC">40</b></div><div class="track"><div class="fill"></div></div></div>
+<div class="m" id="mA"><div class="lab"><span>World attention</span><b id="vA">55</b></div><div class="track"><div class="fill"></div></div></div>
+<div class="m" id="mK"><div class="lab"><span>Clarity</span><b id="vK">80</b></div><div class="track"><div class="fill"></div></div></div>
+</div>
+</section>
+
+<section id="play">
+<div class="wrap">
+<p class="brief" id="brief"></p>
+<ul class="cards" id="cards"></ul>
+<div id="result" hidden aria-live="polite"></div>
+</div>
+</section>
+
+<section id="end" hidden>
+<div class="wrap">
+<div class="slug" id="endSlug"></div>
+<h2 id="endH"></h2>
+<p id="endP"></p>
+<ol class="log" id="log"></ol>
+<div id="endMore"></div>
+<section class="refs" aria-labelledby="refsH"><h3 id="refsH">References</h3><p>Tufekci, Zeynep. <i>Twitter and Tear Gas: The Power and Fragility of Networked Protest</i>. New Haven: Yale University Press, 2017. Page numbers refer to the printed book.</p><ul><li>Cut the internet: pp. 226–228 (Egypt, 2011)</li><li>Block one platform: pp. 241–244 (Turkey, 2014)</li><li>Send in the riot police: pp. 231, 233</li><li>Wait it out: pp. 231–234 (Hong Kong, 2014)</li><li>Flood the zone: pp. 238–240 (Sweden and the "firehose of falsehood")</li><li>Change the subject: p. 237 (China's "50 Cent Party")</li><li>Remove only the organizing posts: pp. 234–236 (the Harvard study of Chinese censorship by Gary King, Jennifer Pan and Margaret Roberts, as described by Tufekci)</li><li>Call it fake: pp. 244–246 (Turkey, 2015–16)</li><li>Quotations at the end: pp. 227, 228 and 273</li></ul><p class="disc"><b>Disclaimer.</b> Parts of this website, including its design, code and writing, were made using Claude, an AI assistant made by Anthropic. Veldara is fictional, and the rules and numbers are a simplified model, not data from the book. The real-world examples are summaries of the book, so check the pages above before quoting them.</p></section>
+<p><button class="again" id="again" type="button">Run it again</button></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap"><p>An unessay on <i>Twitter and Tear Gas: The Power and Fragility of Networked Protest</i> by Zeynep Tufekci (Yale University Press, 2017). Page numbers are from the printed book. Veldara is fictional and the numbers are a simplified model, not predictions. The examples in each result are real and cited. This game is about recognizing these tactics, not recommending them.</p></div>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
