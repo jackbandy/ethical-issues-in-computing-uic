@@ -663,7 +663,8 @@ Bentham ([Henry William Pickersgill, 1829](https://commons.wikimedia.org/wiki/Fi
 
 ::: {.embed-layout .golden-columns}
 ::: {.embed-copy}
-- See handout
+- Build it at [doethics.fun/trolley](../trolley/){target="_blank"}
+- Or draw it on the handout
 :::
 
 ::: {.embed-frame}
