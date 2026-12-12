@@ -1,0 +1,74 @@
+
+/* Plan: ministry briefing. Concrete greys, ink blue, hazard orange only for the crowd. One bold moment: the redacted word in the title. */
+:root{--bg:#e3e6e9;--ink:#10202e;--mute:#566574;--card:#f3f4f6;--line:#b7bfc7;--crowd:#cf4a0c;--att:#1f5fbf;--clar:#2a7a58;--bar:#10202e;--bart:#f3f4f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--ink:#e8edf1;--mute:#93a1ae;--card:#17212b;--line:#2c3a47;--crowd:#ff7a3d;--att:#6fa3ff;--clar:#58cf9c;--bar:#e8edf1;--bart:#0f161d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--ink:#e8edf1;--mute:#93a1ae;--card:#17212b;--line:#2c3a47;--crowd:#ff7a3d;--att:#6fa3ff;--clar:#58cf9c;--bar:#e8edf1;--bart:#0f161d;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Narrow",sans-serif;font-weight:900;line-height:.92;text-transform:uppercase;text-wrap:balance;margin:0;letter-spacing:.005em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.slug{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--att);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{padding:40px 0 26px;border-bottom:3px solid var(--ink)}
+header h1{font-size:clamp(60px,16vw,120px);margin:14px 0 18px}
+header h1 .red{background:var(--bar);color:var(--bart);padding:0 .12em;display:inline-block}
+header p{max-width:54ch;margin:0 0 10px}
+.meta{display:flex;gap:16px;flex-wrap:wrap}
+
+
+#hud-sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.hud{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:12px 18px;align-items:center}
+@media (max-width:640px){.hud{grid-template-columns:1fr 1fr 1fr}.hud .day{grid-column:1/-1}}
+.day{font:900 34px/1 Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;text-transform:uppercase;white-space:nowrap}
+.day small{display:block;font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--mute)}
+.m .lab{display:flex;justify-content:space-between;font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:5px;gap:6px}
+.m .lab b{color:var(--ink);font-weight:500}
+.track{position:relative;height:10px;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#mC .fill{background:var(--crowd)}#mA .fill{background:var(--att)}#mK .fill{background:var(--clar)}
+#mC .track::after{content:"";position:absolute;left:20%;top:-2px;bottom:-2px;border-left:2px dashed var(--ink)}
+
+
+#play{padding:26px 0 8px}
+.brief{font-size:16px;color:var(--mute);margin:0 0 18px}
+.brief b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.card{width:100%;height:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.card:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.card h3{font-size:24px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.card:disabled{opacity:.45;cursor:default}
+.card.picked{opacity:1;border:2px solid var(--ink)}
+.card .tag{font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;display:none}
+.revealed .card .tag{display:block}
+.tag.loud{color:var(--crowd)}.tag.quiet{color:var(--clar)}
+#result{margin-top:22px;border-top:3px solid var(--ink);padding-top:18px}
+#result h2{font-size:clamp(34px,8vw,48px);margin:8px 0 12px}
+.deltas{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.delta{font:500 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--card)}
+.delta.up{border-color:var(--crowd)}
+.note{margin:0 0 12px;padding-left:14px;border-left:3px solid var(--line)}
+.note.book{border-left-color:var(--att)}
+.note b{font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--mute);margin-bottom:2px}
+.next{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px 24px;font-weight:600;min-height:44px;margin-top:6px}
+
+
+#end{padding:34px 0 10px;border-top:3px solid var(--ink);margin-top:30px}
+#end h2{font-size:clamp(46px,12vw,84px);margin:10px 0 14px}
+.log{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px}
+.log li{display:flex;gap:12px;align-items:baseline;font-size:15px;border-bottom:1px solid var(--line);padding:6px 0}
+.log .d{font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);min-width:3.2em}
+.log .t{font:500 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;margin-left:auto}
+.log .t.loud{color:var(--crowd)}.log .t.quiet{color:var(--clar)}
+.quote{border-left:4px solid var(--att);padding:4px 0 4px 16px;margin:20px 0;font-size:19px}
+.quote span{display:block;font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);margin-top:6px}
+.refs{margin:26px 0 8px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:15px}.refs h3{font-size:26px;margin-bottom:10px}.refs ul{margin:8px 0 12px;padding-left:20px}.refs li{margin-bottom:4px}.refs .disc{border-top:1px dashed var(--line);padding-top:12px;margin:12px 0 0}.again{background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:8px;padding:11px 22px;font-weight:600;min-height:44px}
+
+footer{padding:26px 0 56px;color:var(--mute);font-size:14px}
+
+.back{display:inline-block;margin:14px 0 0;color:var(--mute);font-size:14px}
