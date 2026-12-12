@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- NOTICE: This file was written by an LLM-based coding system (Claude), for a
+     student contribution by Zoya. The reflection questions below are hers.
+     It turns the "Create Your Own Trolley Problem" handout
+     (dilemmas/create-your-own-trolley-problem.pdf) into a page on the site. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Closed to automated access until 2027; see /robots.txt. This page has no
+       front matter, so Jekyll passes it through without Liquid and it cannot
+       use _includes/crawler-policy.html -- keep these four lines in sync with it. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- img-src data: lets "Save picture" draw the canvas into a PNG. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'">
+  <title>Create Your Own Trolley Problem — Blue Line Ethics</title>
+  <meta name="description" content="Build your own version of the trolley problem: draw, or drag tracks, trolleys, people, and levers onto a canvas, then present it to the class, save it, or share a link.">
+  <link rel="canonical" href="https://doethics.fun/trolley/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blue Line Ethics">
+  <meta property="og:title" content="Create Your Own Trolley Problem">
+  <meta property="og:description" content="Build your own version of the trolley problem, as long as it is still a dilemma of some kind.">
+  <meta property="og:url" content="https://doethics.fun/trolley/">
+  <meta property="og:image" content="https://doethics.fun/assets/branding/blue-line-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://doethics.fun/assets/branding/blue-line-og.png">
+  <meta name="theme-color" content="#16161a">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/branding/loop-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/branding/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="CS 377">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="trolley.css">
+  <script src="embed.js"></script>
+</head>
+<body>
+  <header class="tb-header">
+    <div class="tb-header-inner">
+      <div class="tb-title">
+        <p class="tb-kicker"><a href="../">CS 377 · Blue Line Ethics</a></p>
+        <h1>Create Your Own Trolley Problem</h1>
+        <p class="tb-lede">Change anything about the situation, as long as it is still a dilemma of some kind.</p>
+      </div>
+      <nav class="tb-links" aria-label="Related pages">
+        <a href="../dilemmas/">All dilemmas</a>
+        <button type="button" class="tb-link-btn" id="helpBtn">How it works</button>
+        <a class="tb-open" id="openStandalone" href="./" target="_blank" rel="noopener">Open in new tab ↗</a>
+      </nav>
+    </div>
+    <div class="tb-rail" aria-hidden="true"></div>
+  </header>
+
+  <div class="tb-app">
+    <aside class="tb-tray tb-panel" aria-label="Pieces">
+      <label class="tb-tray-search">
+        <span class="visually-hidden">Find a piece</span>
+        <input type="search" id="traySearch" placeholder="Find a piece…" autocomplete="off">
+      </label>
+      <div id="tray"></div>
+      <p class="tb-tray-none" id="trayNone" hidden>No pieces match. Try the pen instead!</p>
+    </aside>
+
+    <main class="tb-stage">
+      <div class="tb-toolbar tb-panel" role="toolbar" aria-label="Canvas tools">
+        <div class="tb-seg" role="radiogroup" aria-label="Tool">
+          <button type="button" class="tb-tool" data-tool="move" role="radio" aria-checked="true" title="Move (V)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg><span>Move</span></button>
+          <button type="button" class="tb-tool" data-tool="pen" role="radio" aria-checked="false" title="Draw (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8z M14 6.6l3.4 3.4"/></svg><span>Draw</span></button>
+          <button type="button" class="tb-tool" data-tool="erase" role="radio" aria-checked="false" title="Erase drawings (E)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5L3.8 14.8a2 2 0 010-2.8l8.7-8.7a2 2 0 012.8 0l4.4 4.4a2 2 0 010 2.8L11 19.5z M20 19.5H8.5 M7.5 9l7.5 7.5"/></svg><span>Erase</span></button>
+        </div>
+        <div class="tb-pen-opts" id="penOpts" aria-label="Pen" hidden>
+          <div class="tb-swatches" role="radiogroup" aria-label="Ink color">
+            <button type="button" class="tb-swatch" data-ink="0" role="radio" aria-checked="true" aria-label="Black ink"></button>
+            <button type="button" class="tb-swatch" data-ink="1" role="radio" aria-checked="false" aria-label="Blue ink"></button>
+            <button type="button" class="tb-swatch" data-ink="2" role="radio" aria-checked="false" aria-label="Red ink"></button>
+            <button type="button" class="tb-swatch" data-ink="3" role="radio" aria-checked="false" aria-label="Green ink"></button>
+          </div>
+          <div class="tb-seg tb-seg-small" role="radiogroup" aria-label="Pen size">
+            <button type="button" class="tb-size" data-size="3" role="radio" aria-checked="false" aria-label="Thin pen"><i style="width:4px;height:4px"></i></button>
+            <button type="button" class="tb-size" data-size="5" role="radio" aria-checked="true" aria-label="Medium pen"><i style="width:7px;height:7px"></i></button>
+            <button type="button" class="tb-size" data-size="10" role="radio" aria-checked="false" aria-label="Thick pen"><i style="width:11px;height:11px"></i></button>
+          </div>
+        </div>
+        <div class="tb-group">
+          <button type="button" class="tb-icon-btn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+          <button type="button" class="tb-icon-btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
+        </div>
+        <div class="tb-group">
+          <button type="button" id="galleryBtn" aria-label="Famous versions" class="tb-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 15l4.5-4.5 4 4 3-3L20 16 M15.5 9.5h.01"/></svg><span>Famous versions</span></button>
+          <button type="button" id="clearBtn" aria-label="Blank canvas" class="tb-btn" title="Start with an empty canvas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg><span>Blank</span></button>
+        </div>
+        <div class="tb-group tb-export">
+          <button type="button" id="presentBtn" aria-label="Present and vote" class="tb-btn tb-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span>Present &amp; vote</span></button>
+          <button type="button" id="pngBtn" aria-label="Save picture" class="tb-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7 10.5l5 5 5-5 M5 20h14"/></svg><span>Save picture</span></button>
+          <button type="button" id="shareBtn" aria-label="Share link" class="tb-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1 M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg><span>Share link</span></button>
+          <button type="button" id="printBtn" class="tb-icon-btn" title="Print" aria-label="Print">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6 M7 17H4V9h16v8h-3 M7 14h10v7H7z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tb-selbar" id="selbar" role="toolbar" aria-label="Selected piece" hidden>
+        <span class="tb-sel-name" id="selName"></span>
+        <label class="tb-text-edit" id="textEditWrap" hidden>
+          <span>Text</span>
+          <input type="text" id="textEdit" maxlength="120" autocomplete="off">
+        </label>
+        <button type="button" data-act="rotl" title="Turn left (Shift+R)" aria-label="Turn left">⟲</button>
+        <button type="button" data-act="rotr" title="Turn right (R)" aria-label="Turn right">⟳</button>
+        <button type="button" data-act="flip" title="Flip (F)">Flip</button>
+        <button type="button" data-act="smaller" title="Smaller (−)" aria-label="Smaller">−</button>
+        <button type="button" data-act="bigger" title="Bigger (+)" aria-label="Bigger">+</button>
+        <button type="button" data-act="front" title="Bring to front (])">Front</button>
+        <button type="button" data-act="back" title="Send to back ([)">Back</button>
+        <button type="button" data-act="dup" title="Duplicate (Ctrl+D)">Duplicate</button>
+        <button type="button" data-act="del" class="tb-danger" title="Delete (Delete key)">Delete</button>
+      </div>
+
+      <div class="tb-canvas-wrap" id="canvasWrap">
+        <svg id="canvas" class="tb-canvas" viewBox="0 0 1200 750" xmlns="http://www.w3.org/2000/svg"
+             role="group" aria-label="Your trolley problem. Tab to a piece, then use arrow keys to move it.">
+          <defs>
+            <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+              <circle cx="15" cy="15" r="1.3" fill="#d5dbe3"/>
+            </pattern>
+          </defs>
+          <rect class="tb-paper" x="0" y="0" width="1200" height="750" fill="#ffffff"/>
+          <rect id="grid" x="0" y="0" width="1200" height="750" fill="url(#dots)"/>
+          <g id="layer"></g>
+          <g id="overlay"></g>
+          <g id="live"></g>
+        </svg>
+        <div class="tb-empty" id="emptyHint" hidden>
+          <p><strong>An empty track.</strong> Draw with the pen, drag pieces in from the left,
+            or start from one of the <button type="button" class="tb-link-btn" id="emptyGallery">famous versions</button>.</p>
+        </div>
+      </div>
+      <p class="tb-status" id="status" aria-live="polite"></p>
+    </main>
+
+    <section class="tb-notes tb-panel" aria-labelledby="notesHeading">
+      <h2 id="notesHeading">Your dilemma</h2>
+      <label class="tb-field">
+        <span>Title</span>
+        <input type="text" id="titleInput" maxlength="80" placeholder="The Trolley Problem, but…">
+      </label>
+      <label class="tb-field">
+        <span>What is happening? Who has to choose?</span>
+        <textarea id="descInput" rows="3" maxlength="600"></textarea>
+      </label>
+
+      <h3>The choice</h3>
+      <ol class="tb-options" id="optionList"></ol>
+      <button type="button" class="tb-link-btn" id="addOption">+ Add an option</button>
+      <p class="tb-check" id="dilemmaCheck"></p>
+
+      <h3>Reflect</h3>
+      <!-- Each <li> becomes a question with an answer box. Answers stay in this
+           browser and on the printout; they are not put in share links. -->
+      <ol class="tb-reflect" id="reflectList">
+        <!-- Reflection questions written by Zoya (not LLM-generated). -->
+        <li>What makes your scenario an ethical dilemma? What values, responsibilities, or moral principles are in conflict? Is there a choice that avoids causing harm entirely?</li>
+        <li>How might a utilitarian approach your dilemma? Which option produces the greatest overall good or minimizes the most harm? Would the outcome change if you considered the long-term consequences?</li>
+        <li>Would someone following a different ethical framework reach the same conclusion? Consider how a deontologist, virtue ethicist, or care ethicist might approach the situation. What might they prioritize differently?</li>
+        <li>What details could you change to make your dilemma more difficult? For example, would your decision change if you knew the people involved, if you were personally affected, or if you were responsible for making the decision? Explain why.</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="tb-footer">
+    <p>The trolley problem comes from Philippa Foot (1967) and Judith Jarvis Thomson (1976, 1985); sources for each version are in
+      <button type="button" class="tb-link-btn" id="footGallery">Famous versions</button>. The drawings on this page are original to it.
+      Your work is saved in this browser only; nothing leaves it unless you share a link.</p>
+  </footer>
+
+  <!-- Famous versions -->
+  <dialog class="tb-dialog tb-gallery" id="gallery" aria-labelledby="galleryTitle">
+    <div class="tb-dialog-head">
+      <h2 id="galleryTitle">Famous versions</h2>
+      <button type="button" class="tb-close" data-close aria-label="Close">×</button>
+    </div>
+    <p class="tb-dialog-lede">Start from a classic and change it. Your current drawing can be brought back with Undo.</p>
+    <div class="tb-cards" id="galleryCards"></div>
+  </dialog>
+
+  <!-- How it works -->
+  <dialog class="tb-dialog tb-help" id="help" aria-labelledby="helpTitle">
+    <div class="tb-dialog-head">
+      <h2 id="helpTitle">How it works</h2>
+      <button type="button" class="tb-close" data-close aria-label="Close">×</button>
+    </div>
+    <ol class="tb-steps">
+      <li><strong>Build the scene.</strong> Drag pieces from the left, or click one to drop it in the middle. Tracks and roads snap together when their ends get close. Use <em>Draw</em> to sketch anything that isn’t in the tray.</li>
+      <li><strong>Write the choice.</strong> Give it a title, say what is happening, and list the options. If there is only one reasonable option, it isn’t a dilemma yet.</li>
+      <li><strong>Share it.</strong> <em>Present &amp; vote</em> puts it on the big screen so the class can vote. <em>Share link</em> copies a link with your whole drawing in it, and <em>Save picture</em> downloads a PNG.</li>
+    </ol>
+    <h3>Keys</h3>
+    <dl class="tb-keys">
+      <dt>V / P / E</dt><dd>Move, Draw, Erase</dd>
+      <dt>Arrows</dt><dd>Nudge the selected piece (Shift for bigger steps)</dd>
+      <dt>R / Shift+R</dt><dd>Turn right / left</dd>
+      <dt>F</dt><dd>Flip</dd>
+      <dt>+ / −</dt><dd>Bigger / smaller</dd>
+      <dt>] / [</dt><dd>Bring to front / send to back</dd>
+      <dt>Ctrl+D</dt><dd>Duplicate</dd>
+      <dt>Delete</dt><dd>Remove</dd>
+      <dt>Ctrl+Z / Ctrl+Shift+Z</dt><dd>Undo / redo</dd>
+      <dt>Shift while turning</dt><dd>Turn in 15° steps</dd>
+    </dl>
+  </dialog>
+
+  <!-- Share link -->
+  <dialog class="tb-dialog tb-share" id="sharePanel" aria-labelledby="shareTitle">
+    <div class="tb-dialog-head">
+      <h2 id="shareTitle">Share link</h2>
+      <button type="button" class="tb-close" data-close aria-label="Close">×</button>
+    </div>
+    <p class="tb-dialog-lede" id="shareNote">Anyone who opens this link sees your drawing, title, and options. Your reflection answers are not included.</p>
+    <div class="tb-share-row">
+      <input type="text" id="shareUrl" readonly aria-label="Share link">
+      <button type="button" class="tb-btn tb-primary" id="shareCopy">Copy</button>
+    </div>
+  </dialog>
+
+  <!-- Present & vote -->
+  <dialog class="tb-present" id="present" aria-labelledby="presentTitle">
+    <div class="tb-present-stage">
+      <div class="tb-present-canvas" id="presentCanvas"></div>
+      <aside class="tb-present-side">
+        <h2 id="presentTitle"></h2>
+        <p class="tb-present-desc" id="presentDesc"></p>
+        <p class="tb-present-ask">What would you do? <span>Click an option (or press 1–4) to count each hand.</span></p>
+        <ol class="tb-vote" id="voteList"></ol>
+        <div class="tb-present-actions">
+          <button type="button" id="voteReset" class="tb-btn">Reset votes</button>
+          <button type="button" id="presentExit" class="tb-btn">Exit (Esc)</button>
+        </div>
+      </aside>
+    </div>
+    <div class="tb-rail" aria-hidden="true"></div>
+  </dialog>
+
+  <div class="tb-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="pieces.js"></script>
+  <script src="variants.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

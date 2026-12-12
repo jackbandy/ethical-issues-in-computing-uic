@@ -95,6 +95,12 @@ body {
   background-color: #007aa8;
 }
 
+/* The link to /trolley/ wears the same button look. */
+.build-own-btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
 .dilemma-search {
   flex: 1;
   min-width: 220px;
