@@ -4,7 +4,8 @@
 // The drawings for the trolley builder. Every piece is drawn in code with a
 // small "pen" that wobbles each line a little, so the pieces look hand-drawn
 // (like the handout) without shipping any image files. The wobble is seeded
-// per piece, so a piece looks the same every time it is drawn.
+// per piece, so a piece looks the same every time it is drawn. The one
+// exception is the Blue Line train, which shows one car of the site's masthead train.
 //
 // A piece is drawn centered on (0, 0), inside a box `w` wide and `h` tall.
 // To add a piece: add an entry to PIECES below with a unique `id` (it is
@@ -17,6 +18,12 @@
   var BLUE = '#00A1DE';
   var RED = '#e0393e';
   var PAPER = '#ffffff';
+
+  // The masthead train has two cars reading BLUE LINE ETHICS; the piece shows only
+  // the ETHICS car, from a copy of the masthead file cropped to that car (1160 x 278).
+  // The piece is as wide as the old drawn train.
+  var TRAIN_IMAGE = '../assets/trains/blue-line-ethics-masthead-v4c-ethics-car.svg';
+  var TRAIN_W = 250, TRAIN_H = TRAIN_W * 278 / 1160;
 
   function makeRng(seed) {
     var s = (seed >>> 0) || 1;
@@ -332,16 +339,10 @@
         pen.ellipse(52, 38, 13, 13);
         pen.dot(-52, 38, 3); pen.dot(52, 38, 3);
       } },
-    { id: 'train', name: 'Blue Line train', cat: 'Vehicles', w: 250, h: 110,
+    { id: 'train', name: 'Blue Line train', cat: 'Vehicles', w: TRAIN_W, h: Math.round(TRAIN_H),
       draw: function (pen) {
-        pen.shape([[-118, -42], [100, -42], [120, -18], [120, 34], [-118, 34]], { corners: true });
-        pen.rect(-118, 2, 238, 12, { fill: BLUE, width: 2 });
-        for (var i = 0; i < 4; i++) pen.rect(-104 + i * 42, -32, 30, 22, { width: 2.2 });
-        pen.rect(70, -32, 22, 46, { width: 2.2 });
-        pen.rect(-60, -56, 92, 14, { fill: INK, width: 1.6 });
-        pen.text(-14, -45, "O'HARE", { size: 10, weight: 800, color: '#fff' });
-        pen.shape([[100, -34], [114, -18], [100, -18]], { corners: true, fill: '#e6f6fc', width: 2 });
-        [-92, -64, 56, 84].forEach(function (x) { pen.ellipse(x, 42, 9, 9); });
+        pen.out.push('<image href="' + TRAIN_IMAGE + '" x="' + n(-TRAIN_W / 2) + '" y="' + n(-TRAIN_H / 2) +
+          '" width="' + TRAIN_W + '" height="' + n(TRAIN_H) + '"/>');
       } },
     { id: 'car', name: 'Self-driving car', cat: 'Vehicles', w: 180, h: 100,
       draw: function (pen) {
@@ -601,6 +602,7 @@
     thumbnail: thumbnail,
     colors: { ink: INK, blue: BLUE, red: RED, paper: PAPER },
     inks: INKS,
+    images: [TRAIN_IMAGE],
     smooth: smooth
   };
 })();

@@ -100,8 +100,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg><span>Blank</span></button>
         </div>
         <div class="tb-group tb-export">
-          <button type="button" id="presentBtn" aria-label="Present and vote" class="tb-btn tb-primary">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span>Present &amp; vote</span></button>
+          <button type="button" id="presentBtn" aria-label="Present" class="tb-btn tb-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span>Present</span></button>
           <button type="button" id="pngBtn" aria-label="Save picture" class="tb-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7 10.5l5 5 5-5 M5 20h14"/></svg><span>Save picture</span></button>
           <button type="button" id="shareBtn" aria-label="Share link" class="tb-btn">
@@ -151,25 +151,8 @@
     </main>
 
     <section class="tb-notes tb-panel" aria-labelledby="notesHeading">
-      <h2 id="notesHeading">Your dilemma</h2>
-      <label class="tb-field">
-        <span>Title</span>
-        <input type="text" id="titleInput" maxlength="80" placeholder="The Trolley Problem, but…">
-      </label>
-      <label class="tb-field">
-        <span>What is happening? Who has to choose?</span>
-        <textarea id="descInput" rows="3" maxlength="600"></textarea>
-      </label>
-
-      <h3>The choice</h3>
-      <ol class="tb-options" id="optionList"></ol>
-      <button type="button" class="tb-link-btn" id="addOption">+ Add an option</button>
-      <p class="tb-check" id="dilemmaCheck"></p>
-
-      <h3>Reflect</h3>
-      <!-- Each <li> becomes a question with an answer box. Answers stay in this
-           browser and on the printout; they are not put in share links. -->
-      <ol class="tb-reflect" id="reflectList">
+      <h2 id="notesHeading">Questions for reflection</h2>
+      <ol class="tb-reflect">
         <!-- Reflection questions written by Zoya (not LLM-generated). -->
         <li>What makes your scenario an ethical dilemma? What values, responsibilities, or moral principles are in conflict? Is there a choice that avoids causing harm entirely?</li>
         <li>How might a utilitarian approach your dilemma? Which option produces the greatest overall good or minimizes the most harm? Would the outcome change if you considered the long-term consequences?</li>
@@ -203,8 +186,7 @@
     </div>
     <ol class="tb-steps">
       <li><strong>Build the scene.</strong> Drag pieces from the left, or click one to drop it in the middle. Tracks and roads snap together when their ends get close. Use <em>Draw</em> to sketch anything that isn’t in the tray.</li>
-      <li><strong>Write the choice.</strong> Give it a title, say what is happening, and list the options. If there is only one reasonable option, it isn’t a dilemma yet.</li>
-      <li><strong>Share it.</strong> <em>Present &amp; vote</em> puts it on the big screen so the class can vote. <em>Share link</em> copies a link with your whole drawing in it, and <em>Save picture</em> downloads a PNG.</li>
+      <li><strong>Share it.</strong> <em>Present</em> puts it on the big screen. <em>Share link</em> copies a link with your whole drawing in it, and <em>Save picture</em> downloads a PNG.</li>
     </ol>
     <h3>Keys</h3>
     <dl class="tb-keys">
@@ -227,27 +209,21 @@
       <h2 id="shareTitle">Share link</h2>
       <button type="button" class="tb-close" data-close aria-label="Close">×</button>
     </div>
-    <p class="tb-dialog-lede" id="shareNote">Anyone who opens this link sees your drawing, title, and options. Your reflection answers are not included.</p>
+    <p class="tb-dialog-lede" id="shareNote">Anyone who opens this link sees your drawing.</p>
     <div class="tb-share-row">
       <input type="text" id="shareUrl" readonly aria-label="Share link">
       <button type="button" class="tb-btn tb-primary" id="shareCopy">Copy</button>
     </div>
   </dialog>
 
-  <!-- Present & vote -->
+  <!-- Present -->
   <dialog class="tb-present" id="present" aria-labelledby="presentTitle">
     <div class="tb-present-stage">
+      <div class="tb-present-bar">
+        <h2 id="presentTitle">What would you do?</h2>
+        <button type="button" id="presentExit" class="tb-btn">Exit (Esc)</button>
+      </div>
       <div class="tb-present-canvas" id="presentCanvas"></div>
-      <aside class="tb-present-side">
-        <h2 id="presentTitle"></h2>
-        <p class="tb-present-desc" id="presentDesc"></p>
-        <p class="tb-present-ask">What would you do? <span>Click an option (or press 1–4) to count each hand.</span></p>
-        <ol class="tb-vote" id="voteList"></ol>
-        <div class="tb-present-actions">
-          <button type="button" id="voteReset" class="tb-btn">Reset votes</button>
-          <button type="button" id="presentExit" class="tb-btn">Exit (Esc)</button>
-        </div>
-      </aside>
     </div>
     <div class="tb-rail" aria-hidden="true"></div>
   </dialog>

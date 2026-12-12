@@ -2,8 +2,8 @@
 // student contribution by Zoya. See the pull request for details.
 //
 // The trolley problem builder: a free canvas where students drag pieces
-// (drawn in pieces.js) or draw with a pen, write out the choice, and then
-// present it to the class for a vote, save a picture, print, or share a link.
+// (drawn in pieces.js) or draw with a pen, and then present it to the class,
+// save a picture, print, or share a link.
 //
 // No server: work is kept in this browser (localStorage), and a share link
 // carries the whole scene in the part of the URL after "#", which browsers
@@ -11,8 +11,7 @@
 //
 // Sections: state & undo · storage · drawing the canvas · adding pieces ·
 // the tray · pointer input (move / snap / pen / eraser) · actions · keyboard ·
-// the choice · reflection · famous versions · share links · picture · present
-// & vote · dialogs · start-up.
+// famous versions · share links · picture · present · dialogs · start-up.
 
 (function () {
   'use strict';
@@ -22,11 +21,8 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var W = 1200, H = 750;
   var STORE_SCENE = 'trolley-builder:scene';
-  var STORE_ANSWERS = 'trolley-builder:answers';
   var SNAP_DIST = 34;     // how close two track ends must be to snap (canvas units)
   var SNAP_TURN = 40;     // the most a track will be turned to line up (degrees)
-  var MAX_OPTIONS = 4;
-  var LETTERS = 'ABCD';
 
   // --- Elements ---------------------------------------------------------------
 
@@ -34,8 +30,6 @@
   var svg = $('canvas'), layer = $('layer'), overlay = $('overlay'), live = $('live');
   var tray = $('tray'), selbar = $('selbar'), selName = $('selName');
   var textEditWrap = $('textEditWrap'), textEdit = $('textEdit');
-  var titleInput = $('titleInput'), descInput = $('descInput');
-  var optionList = $('optionList');
   var undoBtn = $('undoBtn'), redoBtn = $('redoBtn');
   var emptyHint = $('emptyHint'), toastEl = $('toast'), statusEl = $('status');
 
@@ -44,7 +38,7 @@
   // A placed piece: {id, t (type), x, y, r (degrees), s (scale), f (flipped), text}
   // A pen stroke is a piece with t: 'stroke', pts: [[x, y], ...] (relative to x, y),
   // c (ink index) and w (width).
-  var scene = { title: '', desc: '', options: ['', ''], pieces: [] };
+  var scene = { pieces: [] };
   var selected = null;
   var nextId = 1;
   var undoStack = [], redoStack = [];
@@ -77,14 +71,11 @@
   }
 
   function snapshot() {
-    return JSON.stringify({ title: scene.title, desc: scene.desc, options: scene.options, pieces: scene.pieces.map(plain) });
+    return JSON.stringify({ pieces: scene.pieces.map(plain) });
   }
 
   function restore(json) {
     var d = JSON.parse(json);
-    scene.title = d.title || '';
-    scene.desc = d.desc || '';
-    scene.options = (d.options && d.options.length >= 2 ? d.options : ['', '']).slice(0, MAX_OPTIONS);
     scene.pieces = (d.pieces || []).map(hydrate).filter(Boolean);
     selected = null;
   }
@@ -116,7 +107,6 @@
     redoStack.push(snapshot());
     restore(undoStack.pop());
     lastCoalesce = { key: null, time: 0 };
-    syncFields();
     changed();
   }
 
@@ -125,7 +115,6 @@
     undoStack.push(snapshot());
     restore(redoStack.pop());
     lastCoalesce = { key: null, time: 0 };
-    syncFields();
     changed();
   }
 
@@ -801,112 +790,6 @@
   undoBtn.addEventListener('click', undo);
   redoBtn.addEventListener('click', redo);
 
-  // --- Title, description, the choice -----------------------------------------------
-
-  function mirror(input) {
-    var div = input.parentNode.querySelector('.print-answer');
-    if (!div) {
-      div = document.createElement('div');
-      div.className = 'print-answer';
-      div.setAttribute('aria-hidden', 'true');
-      input.parentNode.appendChild(div);
-    }
-    div.textContent = input.value;
-  }
-
-  titleInput.addEventListener('input', function () {
-    checkpoint('title'); scene.title = titleInput.value; mirror(titleInput); persist();
-  });
-  descInput.addEventListener('input', function () {
-    checkpoint('desc'); scene.desc = descInput.value; mirror(descInput); persist();
-  });
-
-  function renderOptions() {
-    optionList.innerHTML = scene.options.map(function (o, i) {
-      return '<li><span class="tb-opt-letter" aria-hidden="true">' + LETTERS[i] + '</span>' +
-        '<input type="text" maxlength="140" data-opt="' + i + '" aria-label="Option ' + LETTERS[i] +
-        '" placeholder="' + (i === 0 ? 'Do nothing: …' : 'Act: …') + '" value="' + escapeAttr(o) + '">' +
-        (scene.options.length > 2 ? '<button type="button" class="tb-opt-del" data-del="' + i + '" aria-label="Remove option ' + LETTERS[i] + '">×</button>' : '') +
-        '</li>';
-    }).join('');
-    optionList.querySelectorAll('input').forEach(mirror);
-    $('addOption').hidden = scene.options.length >= MAX_OPTIONS;
-    updateCheck();
-  }
-
-  function updateCheck() {
-    var filled = scene.options.filter(function (o) { return o.trim(); }).length;
-    var el = $('dilemmaCheck');
-    if (filled >= 2) {
-      el.className = 'tb-check ok';
-      el.textContent = '✓ ' + filled + ' options. Now: is each one something a reasonable person might choose?';
-    } else {
-      el.className = 'tb-check';
-      el.textContent = 'A dilemma needs at least two options to choose between.';
-    }
-  }
-
-  optionList.addEventListener('input', function (e) {
-    var i = e.target.getAttribute('data-opt');
-    if (i == null) return;
-    checkpoint('opt' + i);
-    scene.options[+i] = e.target.value;
-    mirror(e.target);
-    updateCheck();
-    persist();
-  });
-  optionList.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-del]');
-    if (!b) return;
-    checkpoint();
-    scene.options.splice(+b.getAttribute('data-del'), 1);
-    renderOptions();
-    persist();
-  });
-  $('addOption').addEventListener('click', function () {
-    if (scene.options.length >= MAX_OPTIONS) return;
-    checkpoint();
-    scene.options.push('');
-    renderOptions();
-    persist();
-    var inputs = optionList.querySelectorAll('input');
-    inputs[inputs.length - 1].focus();
-  });
-
-  function syncFields() {
-    titleInput.value = scene.title;
-    descInput.value = scene.desc;
-    mirror(titleInput);
-    mirror(descInput);
-    renderOptions();
-  }
-
-  // --- Reflection -------------------------------------------------------------------
-
-  var answerBoxes = [];
-  function buildReflection() {
-    var saved = [];
-    try { saved = JSON.parse(localStorage.getItem(STORE_ANSWERS) || '[]'); } catch (e) { saved = []; }
-    document.querySelectorAll('#reflectList > li').forEach(function (li, i) {
-      var q = document.createElement('span');
-      q.className = 'tb-q';
-      q.id = 'reflect-q' + (i + 1);
-      while (li.firstChild) q.appendChild(li.firstChild);
-      li.appendChild(q);
-      var ta = document.createElement('textarea');
-      ta.rows = 3;
-      ta.setAttribute('aria-labelledby', q.id);
-      ta.value = saved[i] || '';
-      li.appendChild(ta);
-      mirror(ta);
-      ta.addEventListener('input', function () {
-        mirror(ta);
-        try { localStorage.setItem(STORE_ANSWERS, JSON.stringify(answerBoxes.map(function (t) { return t.value; }))); } catch (e) { /* see persist() */ }
-      });
-      answerBoxes.push(ta);
-    });
-  }
-
   // --- Famous versions ----------------------------------------------------------------
 
   function variantPieces(v) {
@@ -941,12 +824,8 @@
     var hadWork = scene.pieces.length > 0;
     checkpoint();
     scene.pieces = variantPieces(v);
-    scene.title = v.name + ', but…';
-    scene.desc = v.blurb;
-    scene.options = v.options.slice();
     selected = null;
     setTool('move');
-    syncFields();
     changed();
     toast(hadWork ? 'Started from ' + v.name + '. Undo brings your drawing back.' : 'Started from ' + v.name + '. Now change something!');
   }
@@ -964,13 +843,13 @@
   //
   // The scene goes in the URL after "#s=". Format: "z" + base64url(deflate(JSON))
   // where the browser supports compression, else "j" + base64url(JSON).
-  // JSON: {v: 2, ti: title, d: description, o: [options],
-  //        p: [[type, x, y, rotation, scale, flipped, text, stroke], ...]}
+  // JSON: {v: 2, p: [[type, x, y, rotation, scale, flipped, text, stroke], ...]}
   // where stroke (pen drawings only) is [ink, width, x0, y0, dx1, dy1, ...] in tenths.
+  // (Older links also carried a title, description and options; those are ignored.)
 
   function compact() {
     return JSON.stringify({
-      v: 2, ti: scene.title, d: scene.desc, o: scene.options,
+      v: 2,
       p: scene.pieces.map(function (p) {
         var a = [p.t, Math.round(p.x), Math.round(p.y), Math.round(p.r), Math.round(p.s * 100) / 100, p.f ? 1 : 0, p.text || ''];
         if (p.t === 'stroke') {
@@ -992,9 +871,6 @@
 
   function expand(data) {
     return {
-      title: String(data.ti || '').slice(0, 80),
-      desc: String(data.d || '').slice(0, 600),
-      options: (Array.isArray(data.o) && data.o.length >= 2 ? data.o : ['', '']).slice(0, MAX_OPTIONS).map(function (o) { return String(o).slice(0, 140); }),
       pieces: (data.p || []).slice(0, 400).map(function (a) {
         var o = { t: a[0], x: a[1], y: a[2], r: a[3], s: a[4] == null ? 1 : a[4], f: a[5], text: String(a[6] || '').slice(0, 120) };
         if (o.t === 'stroke' && Array.isArray(a[7])) {
@@ -1079,9 +955,6 @@
     return decodeScene(m[1]).then(function (data) {
       var hadWork = scene.pieces.length > 0;
       if (hadWork) checkpoint();
-      scene.title = data.title;
-      scene.desc = data.desc;
-      scene.options = data.options;
       scene.pieces = data.pieces.map(hydrate).filter(Boolean);
       selected = null;
       history.replaceState(null, '', location.pathname + location.search);
@@ -1095,24 +968,6 @@
 
   // --- Save picture (PNG) -----------------------------------------------------------
 
-  function wrapText(ctx, text, maxW) {
-    var out = [];
-    String(text).split(/\n/).forEach(function (para) {
-      var words = para.split(/\s+/), line = '';
-      words.forEach(function (w) {
-        var test = line ? line + ' ' + w : w;
-        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; }
-        else line = test;
-      });
-      out.push(line);
-    });
-    return out;
-  }
-
-  function slug(s) {
-    return (String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)) || 'my-trolley-problem';
-  }
-
   // The drawing alone, as a standalone SVG string (no grid, no selection).
   function sceneSvgString() {
     return '<svg xmlns="' + SVGNS + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
@@ -1122,23 +977,14 @@
   function savePicture() {
     var img = new Image();
     var fontsReady = document.fonts && document.fonts.load
-      ? Promise.all([document.fonts.load('800 44px "Libre Franklin"'), document.fonts.load('400 30px "Libre Franklin"')]).catch(function () {})
+      ? document.fonts.load('400 24px "Libre Franklin"').catch(function () {})
       : Promise.resolve();
     img.onload = function () {
       fontsReady.then(function () {
         var k = 2, pad = 56, cw = W * k, font = '"Libre Franklin", Arial, sans-serif';
         var c = document.createElement('canvas');
         var ctx = c.getContext('2d');
-        ctx.font = '800 50px ' + font;
-        var titleLines = scene.title.trim() ? wrapText(ctx, scene.title, cw - pad * 2) : [];
-        ctx.font = '400 32px ' + font;
-        var descLines = scene.desc.trim() ? wrapText(ctx, scene.desc, cw - pad * 2) : [];
-        var opts = scene.options.filter(function (o) { return o.trim(); });
-        var optLines = [];
-        opts.forEach(function (o, i) {
-          wrapText(ctx, o, cw - pad * 2 - 70).forEach(function (l, j) { optLines.push({ letter: j ? '' : LETTERS[i], text: l }); });
-        });
-        var capH = 40 + titleLines.length * 62 + descLines.length * 44 + (optLines.length ? 24 + optLines.length * 48 : 0) + 80;
+        var capH = 120;
         c.width = cw;
         c.height = 28 + H * k + capH;
         ctx.fillStyle = '#16161a'; ctx.fillRect(0, 0, cw, 28);
@@ -1148,26 +994,6 @@
         ctx.fillStyle = '#e3e6ea'; ctx.fillRect(0, 28 + H * k, cw, 3);
         var y = 28 + H * k + 40;
         ctx.textBaseline = 'top';
-        ctx.fillStyle = '#16161a';
-        ctx.font = '800 50px ' + font;
-        titleLines.forEach(function (l) { ctx.fillText(l, pad, y); y += 62; });
-        ctx.font = '400 32px ' + font;
-        ctx.fillStyle = '#33333a';
-        descLines.forEach(function (l) { ctx.fillText(l, pad, y); y += 44; });
-        if (optLines.length) {
-          y += 24;
-          optLines.forEach(function (ol) {
-            if (ol.letter) {
-              ctx.fillStyle = '#00A1DE';
-              ctx.beginPath(); ctx.arc(pad + 20, y + 18, 20, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#fff'; ctx.font = '800 24px ' + font;
-              ctx.textAlign = 'center'; ctx.fillText(ol.letter, pad + 20, y + 6); ctx.textAlign = 'left';
-            }
-            ctx.fillStyle = '#16161a'; ctx.font = '600 32px ' + font;
-            ctx.fillText(ol.text, pad + 70, y + 1);
-            y += 48;
-          });
-        }
         ctx.fillStyle = '#7a7a85';
         ctx.font = '400 24px ' + font;
         ctx.fillText('Create Your Own Trolley Problem · doethics.fun/trolley', pad, y + 26);
@@ -1175,7 +1001,7 @@
           if (!blob) { toast('Sorry, the picture could not be made in this browser.'); return; }
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = slug(scene.title) + '.png';
+          a.download = 'my-trolley-problem.png';
           document.body.appendChild(a);
           a.click();
           setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -1184,33 +1010,35 @@
       });
     };
     img.onerror = function () { toast('Sorry, the picture could not be made in this browser.'); };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sceneSvgString());
+    inlineImages(sceneSvgString()).then(function (str) {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(str);
+    }, img.onerror);
+  }
+
+  // A picture made from an SVG string can't load image files, so copy each
+  // image a piece uses (the Blue Line train) into the string itself.
+  function inlineImages(str) {
+    return Promise.all(Pieces.images.map(function (url) {
+      var ref = '"' + url + '"';
+      if (str.indexOf(ref) < 0) return null;
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('Could not load ' + url);
+        return r.text();
+      }).then(function (text) {
+        str = str.split(ref).join('"data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text) + '"');
+      });
+    })).then(function () { return str; });
   }
 
   $('pngBtn').addEventListener('click', savePicture);
   $('printBtn').addEventListener('click', function () { select(null); window.print(); });
 
-  // --- Present & vote ------------------------------------------------------------------
-
-  var votes = [];
+  // --- Present ------------------------------------------------------------------------
 
   function openPresent() {
     select(null);
-    var opts = scene.options.map(function (o, i) { return { text: o.trim(), i: i }; }).filter(function (o) { return o.text; });
-    if (opts.length < 2) opts = [{ text: 'Option A', i: 0 }, { text: 'Option B', i: 1 }];
-    votes = opts.map(function () { return 0; });
     $('presentCanvas').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="The trolley problem drawing">' +
       '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' + staticScene(scene.pieces) + '</svg>';
-    $('presentTitle').textContent = scene.title.trim() || 'What would you do?';
-    $('presentDesc').textContent = scene.desc.trim();
-    $('presentDesc').hidden = !scene.desc.trim();
-    $('voteList').innerHTML = opts.map(function (o, k) {
-      return '<li><button type="button" class="tb-vote-btn" data-vote="' + k + '">' +
-        '<span class="tb-vote-letter">' + LETTERS[k] + '</span>' +
-        '<span class="tb-vote-text">' + escapeHtml(o.text) + '</span>' +
-        '<span class="tb-vote-count" aria-live="polite">0</span>' +
-        '<span class="tb-vote-bar"><i></i></span></button></li>';
-    }).join('');
     var dlg = $('present');
     openDialog(dlg);
     if (dlg.requestFullscreen && !document.fullscreenElement && window.self === window.top) {
@@ -1218,36 +1046,6 @@
     }
   }
 
-  function renderVotes() {
-    var total = votes.reduce(function (a, b) { return a + b; }, 0);
-    $('voteList').querySelectorAll('.tb-vote-btn').forEach(function (b, k) {
-      b.querySelector('.tb-vote-count').textContent = votes[k];
-      b.querySelector('.tb-vote-bar i').style.width = (total ? votes[k] / total * 100 : 0) + '%';
-      b.setAttribute('aria-label', 'Option ' + LETTERS[k] + ', ' + votes[k] + ' vote' + (votes[k] === 1 ? '' : 's') + '. Click to add one; right-click to take one away.');
-    });
-  }
-
-  $('voteList').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-vote]');
-    if (!b) return;
-    var k = +b.getAttribute('data-vote');
-    votes[k] += e.shiftKey ? -1 : 1;
-    if (votes[k] < 0) votes[k] = 0;
-    renderVotes();
-  });
-  $('voteList').addEventListener('contextmenu', function (e) {
-    var b = e.target.closest('[data-vote]');
-    if (!b) return;
-    e.preventDefault();
-    var k = +b.getAttribute('data-vote');
-    votes[k] = Math.max(0, votes[k] - 1);
-    renderVotes();
-  });
-  $('present').addEventListener('keydown', function (e) {
-    var n = parseInt(e.key, 10);
-    if (n >= 1 && n <= votes.length) { votes[n - 1]++; renderVotes(); }
-  });
-  $('voteReset').addEventListener('click', function () { votes = votes.map(function () { return 0; }); renderVotes(); });
   $('presentExit').addEventListener('click', function () { $('present').close(); });
   $('present').addEventListener('close', function () {
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
@@ -1295,25 +1093,28 @@
 
   // --- Start ------------------------------------------------------------------------
 
+  // A first visit opens with a Blue Line train on a straight track, in the same
+  // [type, x, y, rotation, scale] format as the famous versions in variants.js.
+  var STARTER = [
+    ['track', 210, 410, 0, 1.4], ['track', 630, 410, 0, 1.4], ['track', 1050, 410, 0, 1.4],
+    ['train', 600, 383, 0, 1]
+  ];
+
   buildTray();
   buildGallery();
-  buildReflection();
   setTool('move');
   var hadStored = loadStored();
   loadFromHash().then(function (fromLink) {
-    if (!hadStored && !fromLink && Variants.length) {
-      var v = Variants[0];
-      scene.pieces = variantPieces(v);
-      scene.options = v.options.slice();
+    if (!hadStored && !fromLink) {
+      scene.pieces = variantPieces({ pieces: STARTER });
       persist();
     }
-    syncFields();
     renderLayer();
     renderOverlay();
     updateButtons();
   });
   window.addEventListener('hashchange', function () {
-    loadFromHash().then(function (ok) { if (ok) { syncFields(); changed(); } });
+    loadFromHash().then(function (ok) { if (ok) changed(); });
   });
 
   // For testing from the browser console.
