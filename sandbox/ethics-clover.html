@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ethics Clover</title>
+<style>
+
+* { box-sizing: border-box }
+html { scrollbar-gutter: stable both-edges }
+body { margin: 0; background: #f5f1e7; color: #203c30; font: 16px/1.6 system-ui, sans-serif }
+main { width: min(1100px, 92%); margin: 46px auto }
+header { border-bottom: 1px solid #aab9a6; padding-bottom: 20px }
+h1,h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.07; margin: 0 }
+h1 { font-size: clamp(2.8rem, 7vw, 6rem); letter-spacing: -.055em }
+h2 { font-size: clamp(1.85rem, 4.8vw, 3.25rem); overflow-wrap: anywhere }
+header p { max-width: 65ch; margin-bottom: 0 }
+.eyebrow { font-size: .76rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-block: 16px }
+.clover { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; position: relative; margin: 0; width: 100%; aspect-ratio: 1.36 }
+.clover::after { position: absolute; content: ""; width: 23px; height: 64px; border-left: 5px solid #557d50; border-radius: 50%; top: calc(100% - 14px); left: 48%; transform: rotate(20deg); pointer-events: none }
+.leaf { z-index: 1; min-width: 0; min-height: 0; border: 1px solid #5e8264; background: radial-gradient(ellipse at bottom right, #d3e2b9, #a8c79a); color: #203c30; font: 700 clamp(.8rem, 2.6vw, 1.5rem) system-ui; padding: 6px; cursor: pointer; transition: transform .32s, background .32s, color .32s, box-shadow .32s }
+.leaf span { display: block; font-weight: 500; margin-bottom: .35em }
+.leaf:nth-child(1) { border-radius: 55% 55% 8% 55%; transform-origin: bottom right }
+.leaf:nth-child(2) { border-radius: 55% 55% 55% 8%; transform-origin: bottom left }
+.leaf:nth-child(3) { border-radius: 55% 8% 55% 55%; transform-origin: top right }
+.leaf:nth-child(4) { border-radius: 8% 55% 55% 55%; transform-origin: top left }
+.leaf:hover { transform: scale(1.035) }
+.leaf[aria-pressed="true"] { transform: scale(1.055); z-index: 2 }
+button:focus-visible, a:focus-visible { outline: 3px solid #a74418; outline-offset: 4px }
+.card { border: 1px solid #c0cdb9; border-radius: 18px; background: #fffcf4; padding: clamp(20px, 4vw, 36px) }
+.phase { color: #47664c; margin-top: 0 }
+.example { background: #e9efdc; border-left: 4px solid #66885c; padding: 12px 16px; border-radius: 0 10px 10px 0 }
+.example p { margin: .25rem 0 }
+.controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px }
+.controls button { padding: 7px 13px; border-radius: 99px; border: 1px solid #8ca085; color: inherit; background: transparent; font: inherit; cursor: pointer }
+.controls button:hover { background: #e9efdc }
+a { color: #27583d }
+@media (max-width: 720px) { main { margin-block: 24px } .clover { aspect-ratio: 1.2 } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important } }
+
+body { overflow-x: clip }
+main { margin-top: 30px }
+header { padding-bottom: 15px }
+#viewport { position: relative; overflow: clip; overflow-anchor: none; margin-inline: -12px; padding: 12px; isolation: isolate }
+.scene { min-width: 0; display: flow-root }
+.scene[aria-hidden="true"] { position: absolute; inset: 12px 12px auto; pointer-events: none }
+.leaf { background: radial-gradient(ellipse at bottom right, #e4edd0, var(--leaf, #a8c79a)); }
+.leaf b { display: block }
+.leaf span { font-size: .8em }
+.leaf small { display: block; font-size: .72em; margin-top: .3em }
+.clover-stage { position: relative; width: min(100%, 690px); margin-inline: auto; padding: 45px clamp(15px, 4vw, 46px) 55px }
+.portal { position: absolute; z-index: 3; min-width: 48px; min-height: 44px; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer }
+.portal > span { animation: clover-pulse 1.9s ease-in-out infinite }
+@keyframes clover-pulse { 50% { scale: 1.16 } }
+@media (prefers-reduced-motion: reduce) { .portal > span { animation: none } }
+.example-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px }
+.example-tabs button { font: 650 .8rem system-ui, sans-serif; padding: 6px 9px; border: 1px solid #8ca085; border-radius: 8px; color: inherit; background: transparent; cursor: pointer }
+.example-tabs button[aria-pressed="true"] { color: #fffdf5; background: #27583d; border-color: #27583d }
+.example-tabs + .example { margin-top: 8px }
+.portal[data-corner="0"], .portal[data-corner="1"] { top: 0 }
+.portal[data-corner="2"], .portal[data-corner="3"] { bottom: 0 }
+.portal[data-corner="0"], .portal[data-corner="2"] { left: 0 }
+.portal[data-corner="1"], .portal[data-corner="3"] { right: 0 }
+.single { width: 16px; height: 16px; background: #5b885a; display: block; border-radius: 60% 60% 15% 60% }
+.portal[data-corner="1"] .single { transform: rotate(90deg) }
+.portal[data-corner="2"] .single { transform: rotate(-90deg) }
+.portal[data-corner="3"] .single { transform: rotate(180deg) }
+.mini { display: grid; grid-template: repeat(2, 10px) / repeat(2, 10px); gap: 2px }
+.mini i { background: #5b885a }
+.mini i:nth-child(1) { border-radius: 55% 55% 8% 55% }
+.mini i:nth-child(2) { border-radius: 55% 55% 55% 8% }
+.mini i:nth-child(3) { border-radius: 55% 8% 55% 55% }
+.mini i:nth-child(4) { border-radius: 8% 55% 55% 55% }
+@media (max-width:720px) { .layout { gap: 16px } }
+</style>
+<main>
+<header>
+  <p class="eyebrow">CS 377 · Ethical Issues in Computing</p>
+  <h1>The Ethics Clover</h1>
+</header>
+<div id="viewport"></div>
+</main>
+<script>
+const carePhases = [
+  {
+    label: "Caring about",
+    definition: "Notice an unmet need and understand it in the context of the people experiencing it.",
+
+  },
+  {
+    label: "Taking care of",
+    definition: "Accept responsibility for addressing the need and decide how to respond.",
+
+  },
+  {
+    label: "Caregiving",
+    definition: "Provide care skillfully so that the action actually addresses the identified need.",
+
+  },
+  {
+    label: "Care receiving",
+    definition: "Pay attention to how people experience the care they receive and adjust based on their feedback.",
+
+  }
+];
+const theories = [
+  {
+    name: "Deontological Ethics", focus: "Duties and rights", color: "#b9cba4",
+    definition: "Deontological ethics judges actions partly by whether they honor moral duties, rights, or constraints. A beneficial outcome alone may be insufficient to justify breaking a duty.",
+
+    topics: [
+      ["Duty", "A moral obligation that gives you a reason to act even when doing so is inconvenient."],
+      ["Rights", "Claims that impose obligations on others, such as a claim to privacy or equal treatment."],
+      ["Universalizability", "Kant’s test asks whether you could will the principle behind your action to apply universally."],
+      ["Respect for persons", "Kant’s principle asks us to respect people as agents with their own ends and avoid using them merely as a means."]
+    ]
+  },
+  {
+    name: "Virtue Ethics", focus: "Character and judgment", color: "#a4c9b9",
+    definition: "Virtue ethics emphasizes the character traits and practical judgment that help people act well across situations.",
+
+    topics: [
+      ["Honesty", "A disposition to tell the truth and avoid misleading people."],
+      ["Courage", "A disposition to face a reasonable risk for a worthwhile purpose."],
+      ["Justice", "A disposition to treat people fairly and give them what they are due."],
+      ["Practical wisdom", "The judgment to recognize what matters in a situation and decide how to act on it."]
+    ]
+  },
+  {
+    name: "Care Ethics", focus: "Relationships and needs", color: "#a8c79a",
+    definition: "Care ethics emphasizes relationships, dependence, and attention to people’s concrete needs. This branch follows Joan Tronto’s four phases of care.",
+
+    topics: carePhases.map((phase, index) => [
+      ["Attentiveness", "Responsibility", "Competence", "Responsiveness"][index],
+      phase.definition, phase.label
+    ])
+  },
+  {
+    name: "Utilitarianism", focus: "Overall well-being", color: "#cbd299",
+    definition: "Utilitarianism evaluates choices by their effects on overall well-being, giving each affected person’s welfare equal consideration.",
+
+    topics: [
+      ["Consequences", "Evaluate an option by its expected effects on well-being, including benefits and harms."],
+      ["Impartiality", "Give equal weight to comparable interests, regardless of who has them."],
+      ["Act utilitarianism", "Compare the expected overall welfare produced by the available actions in this particular situation."],
+      ["Rule utilitarianism", "Evaluate conduct through rules whose general acceptance would produce the most overall well-being."]
+    ]
+  }
+];
+
+const examples = {
+  "Deontological Ethics": [
+    "A messaging company keeps its confidentiality promise and refuses to sell private messages, even though selling them would fund new features.",
+    "A union representative keeps a worker’s grievance confidential despite pressure from management.",
+    "A bus dispatcher treats the duty to follow the schedule as absolute and refuses to stop for stranded passengers during a blizzard. Treating one duty as the whole job ignores the duty to keep people safe."
+  ],
+  "Duty": [
+    "A vendor honors its commitment to issue security updates for older devices even after sales decline.",
+    "A landlord fixes a tenant’s broken heater as promised, even during an expensive holiday callout.",
+    "A volunteer follows a duty roster so literally that they leave a fainting visitor unattended at handover. Keeping to the roster crowds out an urgent obligation."
+  ],
+  "Rights": [
+    "A social platform gives users control over who can see their location and asks permission before sharing it.",
+    "A community clinic respects each patient’s right to decide who can hear their medical information.",
+    "A meeting chair defends one speaker’s right to be heard by giving them unlimited time. Everyone else loses their opportunity to speak."
+  ],
+  "Universalizability": [
+    "A database admin rejects the rule that staff may read customer records whenever curious, since allowing that practice generally would defeat promises of confidentiality.",
+    "A shopper returns extra change, reasoning that everyone could follow a rule of correcting an accidental overpayment.",
+    "A food pantry applies “everyone must always wait in line” without allowing a place-holder for people who cannot stand. It mistakes universal principles for identical treatment in every circumstance."
+  ],
+  "Respect for persons": [
+    "Researchers ask players separately for permission to collect gameplay recordings and let them decline without losing access to the game.",
+    "A community organizer asks residents how they want to participate and lets them decide whether to appear in campaign photos.",
+    "A relief group wants to honor survivors by telling their stories but publishes identifying details without asking. It uses their experiences to advance a cause while denying them a choice."
+  ],
+  "Virtue Ethics": [
+    "A developer admits introducing a bug, helps repair it, and credits the colleague who found it.",
+    "A team captain takes responsibility for a loss and shares praise with teammates after a win.",
+    "A mentor tries to model loyalty by covering up a friend’s repeated misconduct. Loyalty without honesty or justice leaves others exposed to harm."
+  ],
+  "Honesty": [
+    "A software team tells customers which features are actually ready and explains which claims still need testing.",
+    "A shop owner points out a flaw in a used bicycle before selling it.",
+    "A volunteer blurts out a neighbor’s sensitive history in public in the name of being honest. Accuracy does not require revealing every private fact."
+  ],
+  "Courage": [
+    "An engineer raises a documented privacy concern to a project lead despite pressure to ship.",
+    "A witness calmly challenges harassment on a bus and gets support from the driver.",
+    "A bystander rushes into fast-moving floodwater to prove they are willing to help. They become another person rescuers must save."
+  ],
+  "Justice": [
+    "An online marketplace applies the same appeals process to high-volume sellers and newcomers, correcting suspensions based on the same evidence standard.",
+    "A coach gives overlooked players a fair chance to earn playing time using clear criteria.",
+    "A relief coordinator divides supplies into identical bags to be fair. Families with several children run short while smaller households have extra."
+  ],
+  "Practical wisdom": [
+    "An accessibility team releases a working keyboard fix immediately and schedules deeper navigation repairs after testing with users.",
+    "A coach adjusts practice during a heat wave to maintain training without putting players at risk.",
+    "A supervisor praises improvisation and routinely bypasses equipment checks to keep work moving. What they call flexibility becomes carelessness."
+  ],
+  "Care Ethics": [
+    "A library app team meets patrons who share phones and adds a private way to receive reservation notices after learning how families use the devices.",
+    "Neighbors ask an older resident what support they want and organize rides to appointments around their schedule.",
+    "Neighbors want to protect that resident, so they take over shopping and cancel outings without asking. The resident loses independence and companionship."
+  ],
+  "Attentiveness": [
+    "Students using screen readers explain that an upload control has no usable label. The team watches where they get stuck and identifies the barrier.",
+    "A food pantry notices that some visitors leave with little food and learns that many lack cooking facilities.",
+    "A volunteer sees a parent leave the playground quickly and assumes they need parenting advice. The parent needed a ramp for their stroller and leaves feeling judged."
+  ],
+  "Responsibility": [
+    "A transit app team assigns an owner to repair broken step-free routing and posts an accessible workaround while the fix is underway.",
+    "A tenant association names a volunteer to coordinate rides for neighbors who requested help during a transit strike.",
+    "One volunteer takes sole responsibility for every ride to ensure dependability. When they get sick, nobody else knows the schedules and riders miss appointments."
+  ],
+  "Competence": [
+    "An engineer tests a caption upload feature with actual caption files and checks that viewers can turn captions on and read them.",
+    "A shelter trains volunteers to handle food allergies and clearly labels ingredients.",
+    "An eager helper distributes home-cooked meals without checking storage requirements. Their effort to feed people causes food poisoning."
+  ],
+  "Responsiveness": [
+    "After a website adds larger text, users report that buttons now disappear on narrow screens. The team adjusts the layout and checks again with them.",
+    "A community kitchen changes pickup hours after shift workers explain why they keep missing dinner.",
+    "A shelter acts on complaints from nearby residents and moves its evening check-in earlier without hearing from the people who use it. Several residents can no longer arrive after work."
+  ],
+  "Utilitarianism": [
+    "A city’s service app team compares which upgrades would save residents the most time and prevent the most missed benefits, including for people with limited internet access.",
+    "A city places cooling centers where they are expected to prevent the most heat-related illness, including areas with many isolated residents.",
+    "A city maximizes park visits by closing the only wheelchair-accessible park in one district. Its attendance metric overlooks the severe loss to visitors with few alternatives."
+  ],
+  "Consequences": [
+    "A software team compares whether automatic saving or a new dashboard would prevent more lost work and disruption.",
+    "A transit planner compares bus routes by expected travel time, access to jobs, and effects on pedestrian safety.",
+    "A town chooses a project solely because it brings in more visitors. It overlooks noise, displacement, and congestion, leaving residents worse off."
+  ],
+  "Impartiality": [
+    "A captioning team weighs communication barriers for free-tier and paying users equally when deciding which errors to fix first.",
+    "A town considers the same degree of flood risk equally in wealthy and lower-income neighborhoods.",
+    "A clinic treats everyone impartially by assigning identical appointment lengths. People who need an interpreter cannot finish describing symptoms, so comparable interests receive unequal attention."
+  ],
+  "Act utilitarianism": [
+    "During a payment outage, an engineer compares options and chooses a temporary fix that prevents more duplicate charges than waiting for the normal maintenance window.",
+    "A bus driver makes a one-time detour after a bridge closes, preventing stranded passengers from being left outside in dangerous heat at the cost of a short delay.",
+    "An organizer breaks a confidentiality promise to spare attendees short-term inconvenience. They ignore the lasting loss of trust, and fewer people return for support."
+  ],
+  "Rule utilitarianism": [
+    "A messaging service adopts a standard reporting process because consistent reporting prevents abuse and reduces arbitrary account bans over time.",
+    "A cooperative adopts a general rule reserving a portion of each food delivery for isolated residents because applying it regularly improves access.",
+    "A venue adopts a strict no-exceptions late-entry rule to reduce disruptions. Applying it even during officially announced transit delays shuts out many visitors and causes more harm than a rule with a narrow exception."
+  ]
+};
+
+const directions = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+const viewport = document.querySelector("#viewport");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let current;
+let traveling = false;
+
+function portal(corner, label, full, activate) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "portal";
+  button.dataset.corner = corner;
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  const icon = full
+    ? '<span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+    : '<span class="single" aria-hidden="true"></span>';
+  button.innerHTML = icon;
+  button.addEventListener("click", activate);
+  return button;
+}
+
+function addExamples(card, scenarios) {
+  const labels = ["Computing", "Good outcome", "Backfires"];
+  const tabs = document.createElement("div");
+  tabs.className = "example-tabs";
+  tabs.setAttribute("role", "group");
+  tabs.setAttribute("aria-label", "Example categories");
+  const panel = document.createElement("div");
+  panel.className = "example";
+  const description = document.createElement("p");
+  panel.append(description);
+  const buttons = labels.map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => select(index));
+    tabs.append(button);
+    return button;
+  });
+  function select(index) {
+    buttons.forEach((button, position) => button.setAttribute("aria-pressed", position === index));
+    description.textContent = scenarios[index];
+  }
+  select(0);
+  card.append(tabs, panel);
+}
+
+function makeScene(branch, selected = null) {
+  const scene = document.createElement("section");
+  scene.className = "scene";
+  const theory = theories[branch];
+  const options = theory
+    ? theory.topics.map(([name, definition, focus]) => ({name, definition, focus}))
+    : theories;
+  const layout = document.createElement("div");
+  layout.className = "layout";
+  const stage = document.createElement("div");
+  stage.className = "clover-stage";
+  const nav = document.createElement("nav");
+  nav.className = "clover";
+  nav.setAttribute("aria-label", theory ? theory.name + " topics" : "Main ethical approaches");
+  const card = document.createElement("div");
+  card.className = "card";
+  card.setAttribute("aria-live", "polite");
+  let forward;
+  let back;
+  const backCorner = 3 - branch;
+
+  const leaves = options.map((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "leaf";
+    button.style.setProperty("--leaf", theories[index].color);
+    button.innerHTML = "<b>" + option.name + "</b>" +
+      (option.focus ? "<small>" + option.focus + "</small>" : "");
+    button.addEventListener("click", () => show(index));
+    nav.append(button);
+    return button;
+  });
+
+  function show(index) {
+    const item = options[index] ?? theory ?? {
+      name: "Four ethical approaches",
+      definition: "Select a leaf to read its synopsis. Then use the small leaf in that corner to explore its four topics."
+    };
+    leaves.forEach((leaf, position) => leaf.setAttribute("aria-pressed", position === index));
+    card.innerHTML = '<h2 tabindex="-1">' + item.name + '</h2><p>' + item.definition + '</p>';
+    if (examples[item.name]) addExamples(card, examples[item.name]);
+
+    forward?.remove();
+    back?.remove();
+    if (theory) {
+      back = portal(backCorner, "Return to the main clover", index === backCorner,
+        () => travel(null, branch, backCorner));
+      stage.append(back);
+      if (index !== null && index !== backCorner) {
+        forward = portal(index, "Loop to the main clover", true, () => travel(null, branch, index));
+        stage.append(forward);
+      }
+    } else if (index !== null) {
+      forward = portal(index, "Explore " + item.name + " topics", false, () => travel(index, null, index));
+      stage.append(forward);
+    }
+  }
+
+  stage.append(nav);
+  layout.append(stage, card);
+  scene.append(layout);
+  show(selected);
+  return scene;
+}
+
+async function travel(branch, selected, direction) {
+  if (traveling) return;
+  const previous = current;
+  const incoming = makeScene(branch, selected);
+  current = incoming;
+  viewport.append(incoming);
+  if (!reducedMotion.matches && typeof incoming.animate === "function") {
+    traveling = true;
+    previous.inert = true;
+    incoming.inert = true;
+    previous.setAttribute("aria-hidden", "true");
+    const [x, y] = directions[direction];
+    const offset = (sign, scale) => "translate(" + sign*x*85 + "%," + sign*y*82 + "%) scale(" + scale + ")";
+    const options = { duration: 560, easing: "cubic-bezier(.22,.73,.25,1)", fill: "both" };
+    const exiting = previous.animate([{opacity: 1}, {opacity: 0, transform: offset(-1, 1.12)}], options);
+    const entering = incoming.animate([{opacity: 0, transform: offset(1, .64)}, {opacity: 1, transform: "none"}], options);
+    await Promise.allSettled([exiting.finished, entering.finished]);
+    entering.cancel();
+    incoming.inert = false;
+    traveling = false;
+  }
+  previous.remove();
+  incoming.querySelector(".leaf").focus({preventScroll: true});
+}
+
+current = makeScene(null);
+viewport.append(current);
+</script>
+</html>
